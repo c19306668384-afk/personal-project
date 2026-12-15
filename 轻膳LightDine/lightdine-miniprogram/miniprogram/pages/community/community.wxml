@@ -1,0 +1,179 @@
+<!-- pages/community/community.wxml 社区·互动 -->
+<view class="page">
+
+  <!-- 顶部：左侧 tab 切换 + 右侧「我的投稿」+「发帖」入口 -->
+  <view class="community-head">
+    <view class="tab-switch">
+      <view class="tab-item {{ activeTab === 'hot' ? 'active' : '' }}"
+            data-tab="hot" bindtap="onSwitchTab">🔥 热门</view>
+      <view class="tab-item {{ activeTab === 'new' ? 'active' : '' }}"
+            data-tab="new" bindtap="onSwitchTab">✨ 最新</view>
+    </view>
+    <view class="head-actions">
+      <view class="my-posts-btn" bindtap="goMyPosts">📋 我的投稿</view>
+      <view class="post-btn" bindtap="openPost">📝 发帖</view>
+    </view>
+  </view>
+
+  <!-- 搜索框：按关键词本地过滤帖子内容/昵称 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="🔍 搜索帖子内容或昵称"
+      value="{{ keyword }}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view class="search-clear" wx:if="{{ keyword }}" bindtap="onSearchClear">×</view>
+  </view>
+
+  <!-- 搜索结果提示 -->
+  <view class="search-hint" wx:if="{{ keyword && posts.length > 0 }}">找到 {{ posts.length }} 条相关帖子</view>
+
+  <!-- 加载中骨架 -->
+  <view class="loading" wx:if="{{ loading && posts.length === 0 }}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view class="post-grid" wx:else>
+    <view class="post-card card" wx:for="{{ posts }}" wx:key="_id"
+          data-id="{{ item._id }}" bindtap="goDetail">
+      <view class="post-user">
+        <view class="post-avatar {{ item.isOfficial ? 'official' : '' }}">
+          <image wx:if="{{ item.isAvatarImage }}" class="post-avatar-img" src="{{ item.avatar }}" mode="aspectFill" lazy-load />
+          <text wx:else>{{ item.avatar }}</text>
+        </view>
+        <view>
+          <view class="post-nick">
+            {{ item.nickname }}
+            <text class="official-tag" wx:if="{{ item.isOfficial }}">官方</text>
+          </view>
+          <view class="post-time">{{ item.timeText }}</view>
+        </view>
+      </view>
+
+      <view class="post-content" wx:if="{{ item.content }}">{{ item.content }}</view>
+
+      <!-- 图片网格 -->
+      <view class="post-imgs imgs-{{ item.images.length }}" wx:if="{{ item.images.length > 0 }}">
+        <image
+          class="post-img"
+          wx:for="{{ item.images }}"
+          wx:for-item="img"
+          wx:for-index="imgIdx"
+          wx:key="imgIdx"
+          src="{{ img }}"
+          mode="aspectFill"
+          data-src="{{ img }}"
+          data-urls="{{ item.images }}"
+          catchtap="previewImage"
+          lazy-load
+        />
+      </view>
+
+      <view class="post-actions">
+        <view class="action {{ item.liked ? 'liked' : '' }}"
+              data-id="{{ item._id }}" catchtap="onLike">
+          <text class="action-icon">{{ item.liked ? '❤️' : '🤍' }}</text>
+          <text>{{ item.likeCount }}</text>
+        </view>
+        <view class="action" data-id="{{ item._id }}" catchtap="openComments">
+          <text class="action-icon">💬</text>
+          <text>{{ item.commentCount }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{ !loading && posts.length === 0 }}">
+    <text wx:if="{{ keyword }}">没有找到和「{{ keyword }}」相关的帖子</text>
+    <block wx:else>
+      <text>还没有内容，快来发布第一条吧！</text>
+      <button class="empty-cta" bindtap="openPost">📝 去发帖</button>
+    </block>
+  </view>
+
+  <!-- 底部投稿引导 -->
+  <view class="card submit-card" bindtap="openPost">
+    <text class="submit-icon">📝</text>
+    <view class="submit-text">
+      <view class="submit-title">分享你的减脂餐</view>
+      <view class="submit-sub text-sub">发帖需经内容安全审核</view>
+    </view>
+    <text class="submit-arrow">›</text>
+  </view>
+
+</view>
+
+<!-- 发帖弹窗 -->
+<view class="mask {{ showPost ? 'show' : '' }}" bindtap="closePost"></view>
+<view class="post-sheet {{ showPost ? 'show' : '' }}" catchtap="noop">
+  <view class="sheet-head">
+    <text class="sheet-cancel" bindtap="closePost">取消</text>
+    <text class="sheet-title">发布帖子</text>
+    <text class="sheet-publish {{ publishing ? 'disabled' : '' }}" bindtap="publish">发布</text>
+  </view>
+
+  <textarea
+    class="sheet-textarea"
+    placeholder="分享你的减脂心得、食谱作品或今天的进步..."
+    maxlength="500"
+    value="{{ postContent }}"
+    bindinput="onPostInput"
+    auto-height
+  />
+
+  <!-- 图片选择 -->
+  <view class="sheet-images">
+    <view class="img-item" wx:for="{{ postImages }}" wx:key="index">
+      <image src="{{ item.tempFilePath }}" mode="aspectFill" />
+      <view class="img-remove" data-idx="{{ index }}" catchtap="removeImage">×</view>
+    </view>
+    <view class="img-add" wx:if="{{ postImages.length < 3 }}" bindtap="chooseImage">
+      <text class="add-icon">+</text>
+      <text class="add-tip">添加图片</text>
+    </view>
+  </view>
+
+  <view class="sheet-tip">内容将经过安全审核后发布</view>
+</view>
+
+<!-- 评论弹窗 -->
+<view class="mask {{ showComments ? 'show' : '' }}" bindtap="closeComments"></view>
+<view class="comment-sheet {{ showComments ? 'show' : '' }}" catchtap="noop">
+  <view class="sheet-head">
+    <text class="sheet-cancel" bindtap="closeComments">关闭</text>
+    <text class="sheet-title">评论 {{ activePost.commentCount }}</text>
+    <text class="sheet-placeholder"></text>
+  </view>
+
+  <scroll-view scroll-y class="comment-list">
+    <view class="comment-item" wx:for="{{ comments }}" wx:key="_id">
+      <view class="c-avatar">
+        <image wx:if="{{ item.isAvatarImage }}" class="c-avatar-img" src="{{ item.avatar }}" mode="aspectFill" lazy-load />
+        <text wx:else>{{ item.avatar }}</text>
+      </view>
+      <view class="c-body">
+        <view class="c-nick">{{ item.nickname }}</view>
+        <view class="c-content">{{ item.content }}</view>
+        <view class="c-time">{{ item.timeText }}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{ !loadingComments && comments.length === 0 }}">
+      <text>还没有评论，来说点什么吧</text>
+    </view>
+  </scroll-view>
+
+  <view class="comment-input-bar">
+    <input
+      class="comment-input"
+      placeholder="说点什么..."
+      value="{{ commentText }}"
+      bindinput="onCommentInput"
+      confirm-type="send"
+      bindconfirm="sendComment"
+    />
+    <view class="comment-send" bindtap="sendComment">发送</view>
+  </view>
+</view>

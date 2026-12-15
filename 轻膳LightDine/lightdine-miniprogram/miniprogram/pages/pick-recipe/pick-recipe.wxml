@@ -1,0 +1,62 @@
+<!-- pages/pick-recipe/pick-recipe.wxml 食谱选择页（替换模式） -->
+<view class="page">
+
+  <!-- 选择模式提示 -->
+  <view class="pick-tip">
+    <text>👆 选择一道食谱，替换到「{{ mealLabel }}」</text>
+  </view>
+
+  <!-- 工具筛选 -->
+  <scroll-view class="filter-row" scroll-x>
+    <view class="filter-chip {{ activeTool === item.id ? 'active' : '' }}"
+          wx:for="{{ toolFilters }}"
+          wx:key="id"
+          data-id="{{ item.id }}"
+          bindtap="onToolTap">
+      {{ item.name }}
+    </view>
+  </scroll-view>
+
+  <!-- 热量筛选 -->
+  <scroll-view class="filter-row" scroll-x>
+    <view class="filter-chip {{ activeCal === item.id ? 'active' : '' }}"
+          wx:for="{{ calFilters }}"
+          wx:key="id"
+          data-id="{{ item.id }}"
+          bindtap="onCalTap">
+      {{ item.name }}
+    </view>
+  </scroll-view>
+
+  <!-- 食谱列表 -->
+  <view class="recipe-list">
+    <view class="recipe-item card"
+          wx:for="{{ filteredList }}"
+          wx:key="id"
+          data-id="{{ item.id }}"
+          bindtap="onPick">
+      <view class="recipe-img">
+        <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+        <text wx:else class="img-ph">🍽️</text>
+      </view>
+      <view class="recipe-info">
+        <view class="recipe-name">{{ item.name }}</view>
+        <view class="recipe-meta">
+          <text class="meta-tool">{{ item.tool }}</text>
+          <text class="meta-tag">{{ item.tag }}</text>
+        </view>
+      </view>
+      <view class="recipe-cal nutri-tag">{{ item.calories }} 千卡</view>
+    </view>
+
+    <view wx:if="{{ filteredList.length === 0 }}" class="empty">
+      <text>暂无符合筛选条件的食谱</text>
+    </view>
+  </view>
+
+  <!-- 底部：放弃选择 -->
+  <view class="footer">
+    <button class="btn-primary cancel-btn" bindtap="onCancel">取消选择</button>
+  </view>
+
+</view>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计划页 · 菜品缩略图 改版对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: #E8EFE4; padding: 32px 16px 60px; color: #2D3A2D;
+  }
+  h1 { font-size: 17px; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: #6E7C6E; margin-bottom: 24px; line-height: 1.7; }
+  .pair { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+  .col { width: 375px; }
+  .col-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; padding-left: 4px; }
+  .bad { color: #D9534F; } .good { color: #3E9B45; }
+
+  /* 小程序 750rpx = 375px，即 1rpx = 0.5px */
+  .phone { background: #F5F9F2; border-radius: 20px; padding: 12px 0 16px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .meal-list { padding: 0 12px; }
+  .card { background: #fff; border-radius: 10px; padding: 12px; margin: 4px 0; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .meal-head { display: flex; align-items: center; justify-content: space-between; }
+  .meal-type { font-size: 14px; font-weight: 700; }
+  .meal-sum { font-size: 12px; color: #6E7C6E; }
+
+  .dish-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-top: 1px solid #F0F4F0; }
+  .dish-main { flex: 1; min-width: 0; }
+  .dish-name { font-size: 14px; font-weight: 600; }
+  .dish-meta { font-size: 11px; color: #6E7C6E; margin-top: 2px; }
+  .dish-check { flex-shrink: 0; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #F0F3EF; color: #9BA89B; font-size: 13px; }
+  .dish-check.on { background: #4CAF50; color: #fff; }
+  .dish-del { flex-shrink: 0; width: 20px; height: 20px; line-height: 20px; text-align: center; color: #B8C4B8; font-size: 15px; }
+
+  /* 新增的菜品缩略图：96rpx → 48px */
+  .dish-img {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 8px; background: #F5F9F2;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .dish-img img { width: 100%; height: 100%; object-fit: cover; }
+  .dish-img-ph { font-size: 20px; }
+
+  /* 操作条 */
+  .meal-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #F0F4F0; }
+  .meal-actions-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .meal-btn { flex-shrink: 0; font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: 14px; color: #3E9B45; background: #fff; border: 1px solid #CBE5C4; box-shadow: 0 1px 3px rgba(76,175,80,.10); white-space: nowrap; }
+  .meal-eaten { flex-shrink: 0; font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: 14px; color: #7E8C7E; background: #F4F7F2; border: 1px solid #E4EBE1; white-space: nowrap; }
+  .meal-eaten.on { color: #fff; background: #4CAF50; border-color: #4CAF50; }
+
+  .note { margin-top: 26px; font-size: 12px; line-height: 1.9; color: #4A584A; background: #fff; border-left: 3px solid #4CAF50; padding: 12px 14px; border-radius: 6px; }
+  .note b { color: #2D3A2D; }
+  .note ul { margin: 6px 0 0 18px; }
+  .note code { background: #F0F4F0; padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<h1>计划页 · 菜品缩略图 改版对比</h1>
+<p class="hint">左：改版前（一行菜名 + 营养数字，没有任何视觉锚点）｜右：改版后（96rpx 圆角缩略图，一屏三餐扫一眼就知道吃了什么）</p>
+
+<div class="pair">
+
+  <div class="col">
+    <div class="col-title"><span class="bad">✕ 改版前 · 只有名字</span></div>
+    <div class="phone">
+      <div class="meal-list">
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">午餐 🌤️</span><span class="meal-sum">530 / 687 千卡</span></div>
+          <div class="dish-row">
+            <div class="dish-main"><div class="dish-name">香煎鸡胸糙米饭</div><div class="dish-meta">350 千卡 · 蛋白 32g · 25 分钟</div></div>
+            <span class="dish-check">○</span><span class="dish-del">×</span>
+          </div>
+          <div class="dish-row">
+            <div class="dish-main"><div class="dish-name">微波炉燕麦杯</div><div class="dish-meta">180 千卡 · 蛋白 8g · 5 分钟</div></div>
+            <span class="dish-check">○</span><span class="dish-del">×</span>
+          </div>
+          <div class="meal-actions">
+            <div class="meal-actions-left"><span class="meal-btn">替换整餐</span><span class="meal-btn">+ 加一道</span></div>
+            <span class="meal-eaten">整餐标记</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="col-title"><span class="good">✓ 改版后 · 带缩略图</span></div>
+    <div class="phone">
+      <div class="meal-list">
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">午餐 🌤️</span><span class="meal-sum">530 / 687 千卡</span></div>
+          <div class="dish-row">
+            <div class="dish-img"><img src="lightdine-miniprogram/miniprogram/images/recipes/r1.jpg" alt=""></div>
+            <div class="dish-main"><div class="dish-name">香煎鸡胸糙米饭</div><div class="dish-meta">350 千卡 · 蛋白 32g · 25 分钟</div></div>
+            <span class="dish-check">○</span><span class="dish-del">×</span>
+          </div>
+          <div class="dish-row">
+            <div class="dish-img"><img src="lightdine-miniprogram/miniprogram/images/recipes/r4.jpg" alt=""></div>
+            <div class="dish-main"><div class="dish-name">微波炉燕麦杯</div><div class="dish-meta">180 千卡 · 蛋白 8g · 5 分钟</div></div>
+            <span class="dish-check">○</span><span class="dish-del">×</span>
+          </div>
+          <div class="meal-actions">
+            <div class="meal-actions-left"><span class="meal-btn">替换整餐</span><span class="meal-btn">+ 加一道</span></div>
+            <span class="meal-eaten">整餐标记</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">晚餐 🌙</span><span class="meal-sum">380 / 515 千卡</span></div>
+          <div class="dish-row">
+            <div class="dish-img"><img src="lightdine-miniprogram/miniprogram/images/recipes/r2.jpg" alt=""></div>
+            <div class="dish-main"><div class="dish-name">西兰花炒虾仁</div><div class="dish-meta">260 千卡 · 蛋白 28g · 15 分钟</div></div>
+            <span class="dish-check on">✓</span><span class="dish-del">×</span>
+          </div>
+          <div class="dish-row">
+            <!-- 缺图兜底：老快照没存 img 时退化成 🍽️ 占位，不会开天窗 -->
+            <div class="dish-img"><span class="dish-img-ph">🍽️</span></div>
+            <div class="dish-main"><div class="dish-name">蒸蒜蓉娃娃菜</div><div class="dish-meta">80 千卡 · 蛋白 4g · 15 分钟</div></div>
+            <span class="dish-check on">✓</span><span class="dish-del">×</span>
+          </div>
+          <div class="meal-actions">
+            <div class="meal-actions-left"><span class="meal-btn">替换整餐</span><span class="meal-btn">+ 加一道</span></div>
+            <span class="meal-eaten on">✓ 整餐已吃</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note">
+  <b>实现要点：</b>
+  <ul>
+    <li>图片数据不用额外请求 —— 云端保存计划时快照里已经存了 <code>img</code>（<code>plan</code> 云函数 save/generate 都会写），前端直接渲染。</li>
+    <li><b>老计划兜底</b>：早期生成的计划快照里没有 <code>img</code>，会退化成 🍽️ 占位，和新计划的真图混在一起很难看。新增 <code>fillDishImgs()</code>，按食谱 id 回食谱库实时补齐（复用已有的 <code>utils/recipe-img.js</code> 缓存，只会请求一次）。</li>
+    <li>尺寸取 <b>96rpx</b> 而不是其他列表的 120rpx：计划页一屏要塞三餐、每餐 2~4 道菜，图太大会把菜名和右侧勾选按钮挤扁。</li>
+    <li>缩略图和菜名共用 <code>goMealDetail</code>，点图也能进详情页。</li>
+  </ul>
+</div>
+
+</body>
+</html>

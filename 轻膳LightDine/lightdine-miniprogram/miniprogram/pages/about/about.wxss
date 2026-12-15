@@ -1,0 +1,51 @@
+/* pages/about/about.wxss 关于 / 免责声明 */
+.page {
+  padding: 24rpx;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 24rpx;
+  margin-top: 8rpx;
+}
+.hero-logo {
+  font-size: 96rpx;
+}
+.hero-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-top: 16rpx;
+}
+.hero-slogan {
+  font-size: 26rpx;
+  color: #9BA89B;
+  margin-top: 8rpx;
+}
+.hero-ver {
+  font-size: 24rpx;
+  color: #C8D6C8;
+  margin-top: 16rpx;
+}
+.section {
+  margin-top: 24rpx;
+  padding: 24rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  margin-bottom: 12rpx;
+}
+.section-body {
+  font-size: 26rpx;
+  color: #5A6B5A;
+  line-height: 1.7;
+  margin-top: 12rpx;
+}
+.footer {
+  text-align: center;
+  font-size: 24rpx;
+  color: #C8D6C8;
+  padding: 48rpx 0 24rpx;
+}

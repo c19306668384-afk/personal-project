@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/recipes/recipes",
+    "pages/plan/plan",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/pick-recipe/pick-recipe",
+    "pages/search/search",
+    "pages/tools/tools",
+    "pages/profile-setup/profile-setup",
+    "pages/preferences/preferences",
+    "pages/favorites/favorites",
+    "pages/history/history",
+    "pages/my-posts/my-posts",
+    "pages/post-detail/post-detail",
+    "pages/notifications/notifications",
+    "pages/shopping-list/shopping-list",
+    "pages/weight-record/weight-record",
+    "pages/calorie-calc/calorie-calc",
+    "pages/about/about",
+    "pages/dev/seed"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F5F9F2",
+    "navigationBarTitleText": "轻膳 LightDine",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F9F2"
+  },
+  "tabBar": {
+    "color": "#9BA89B",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/recipes/recipes",
+        "text": "食谱库"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

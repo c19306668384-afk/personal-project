@@ -1,0 +1,369 @@
+/* pages/plan/plan.wxss 计划·健康管理 */
+.page {
+  padding-bottom: 40rpx;
+}
+
+.entry-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+}
+.entry-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+.entry-icon {
+  font-size: 48rpx;
+}
+
+.progress-card {
+  margin-top: 8rpx;
+}
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.progress-bar {
+  height: 24rpx;
+  background: #EFF4EC;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: #4CAF50;
+  border-radius: 12rpx;
+  transition: width 0.3s;
+}
+.progress-foot {
+  margin-top: 12rpx;
+  text-align: right;
+}
+
+/* 今日搭配营养 vs 目标（口径说明见 wxml 注释：这一行是「计划」，不是「已吃」） */
+.macro-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F4F0;
+  font-size: 24rpx;
+  color: #2D3A2D;
+}
+/* 右端提示必须能收窄，否则长文案会把标题挤出屏幕 */
+.macro-hint {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #A8B5A8;
+}
+.macro-row {
+  display: flex;
+  margin-top: 10rpx;
+}
+.macro-item {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.macro-val {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+}
+/* 真吃超了 → 醒目橙 */
+.macro-val.over {
+  color: #FF8F00;
+}
+/* 只是「计划」超目标 → 弱提示（暖橙浅一号），别和「已吃超标」抢注意力 */
+.macro-val.plan-over {
+  color: #FFB74D;
+}
+.macro-lab {
+  display: block;
+  font-size: 20rpx;
+  margin-top: 2rpx;
+}
+/* 已吃超标时才出现的补充说明：把「计划 1570」和「已吃 0」的口径差异讲清楚 */
+.macro-foot {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #FF8F00;
+}
+
+.meal-list {
+  padding: 0 24rpx;
+}
+/* 一餐可能有多道菜 → 卡片改成纵向布局 */
+.meal-card {
+  display: block;
+  margin: 8rpx 0;
+}
+.meal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.meal-type {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.meal-sum {
+  font-size: 24rpx;
+}
+/* 该餐热量超出目标 → 标橙提醒 */
+.meal-sum.over {
+  color: #FF8F00;
+}
+.dish-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #F0F4F0;
+}
+/* 菜品缩略图：96rpx 圆角方块，比其他列表的 120rpx 小一号 —— 计划页一屏要塞 3 餐，
+   图片太大会把菜名和右侧按钮挤扁 */
+.dish-img {
+  flex-shrink: 0;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 16rpx;
+  background: #F5F9F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.dish-img image {
+  width: 100%;
+  height: 100%;
+}
+.dish-img-ph {
+  font-size: 40rpx;
+  line-height: 1;
+}
+/* 中间块必须 min-width:0，否则菜名过长会把右侧按钮挤出屏幕 */
+.dish-main {
+  flex: 1;
+  min-width: 0;
+}
+.dish-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.dish-meta {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+.dish-check {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #F0F3EF;
+  color: #9BA89B;
+  font-size: 26rpx;
+}
+.dish-check.on {
+  background: #4CAF50;
+  color: #fff;
+}
+.dish-del {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  color: #B8C4B8;
+  font-size: 30rpx;
+}
+.meal-none {
+  font-size: 26rpx;
+  padding: 18rpx 0;
+}
+/* 操作条：左边两个功能按钮一组，右边状态开关单独靠右 */
+.meal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F4F0;
+}
+.meal-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+/* 卡片本身就是白底，纯白按钮会和卡片糊在一起 → 用绿描边 + 极淡投影界定边界。
+   这是「白色不明显」的根因：白色靠的不是填充，而是边界。 */
+.meal-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  line-height: 1;
+  padding: 14rpx 22rpx;
+  border-radius: 28rpx;
+  color: #3E9B45;
+  background: #fff;
+  border: 1rpx solid #CBE5C4;
+  box-shadow: 0 2rpx 6rpx rgba(76, 175, 80, 0.10);
+  white-space: nowrap;
+}
+.meal-btn--tap {
+  background: #EDF7EA;
+  border-color: #A9D79F;
+  box-shadow: none;
+}
+/* 「整餐标记」是状态开关不是主操作 → 灰绿弱化，勾选后整块翻绿 */
+.meal-eaten {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  line-height: 1;
+  padding: 14rpx 22rpx;
+  border-radius: 28rpx;
+  color: #7E8C7E;
+  background: #F4F7F2;
+  border: 1rpx solid #E4EBE1;
+  white-space: nowrap;
+}
+.meal-eaten--tap {
+  background: #E9EFE6;
+}
+.meal-eaten.on {
+  color: #fff;
+  background: #4CAF50;
+  border-color: #4CAF50;
+}
+
+/* 空态 / 加载 */
+.empty-card {
+  margin: 8rpx 24rpx 16rpx;
+  text-align: center;
+  padding: 48rpx 24rpx;
+}
+.empty-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+.empty-sub {
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+}
+.generate-btn {
+  width: 60%;
+}
+
+.action-row {
+  padding: 16rpx 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+.action-btn {
+  flex: 1;
+  margin: 0;
+}
+.action-btn.outline {
+  background: #fff;
+  color: #4CAF50;
+  border: 2rpx solid #4CAF50;
+}
+
+/* —— 本周激励可视化 —— */
+.week-card {
+  margin: 8rpx 24rpx 0;
+  padding: 28rpx 24rpx 20rpx;
+}
+.week-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+.week-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+.week-hint {
+  font-size: 22rpx;
+}
+.chart-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.week-chart {
+  background: transparent;
+}
+.week-empty {
+  text-align: center;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+}
+
+/* 打卡天数徽章区（三栏） */
+.streak-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 24rpx;
+}
+.streak-card {
+  flex: 1;
+  /* 覆盖通用 .card 的 margin: 16rpx 24rpx，去掉左右边距避免三栏溢出 */
+  margin: 16rpx 0;
+  padding: 24rpx 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+.streak-num {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #4CAF50;
+  line-height: 1.1;
+}
+.streak-den {
+  font-size: 26rpx;
+  color: #9BA89B;
+  font-weight: 600;
+}
+.streak-label {
+  font-size: 22rpx;
+}
+
+.checkin-card {
+  text-align: center;
+}
+.checkin-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+.checkin-btn {
+  margin-top: 20rpx;
+}
+.checkin-btn.done {
+  background: #A5D6A7;
+  color: #fff;
+}

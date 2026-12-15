@@ -1,0 +1,9 @@
+{
+  "name": "community",
+  "version": "1.0.0",
+  "description": "社区帖子/点赞/评论 + 内容安全审核",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,121 @@
+/* pages/profile-setup/profile-setup.wxss */
+.page {
+  padding-bottom: 80rpx;
+}
+
+.head {
+  padding: 32rpx 32rpx 8rpx;
+}
+.head-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+.head-sub {
+  margin-top: 8rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12rpx 24rpx;
+}
+.field-label {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.field-options {
+  display: flex;
+  gap: 16rpx;
+}
+.option {
+  padding: 10rpx 36rpx;
+  background: #F5F9F2;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+}
+.option.active {
+  background: #4CAF50;
+  color: #fff;
+}
+.field-input {
+  text-align: right;
+  font-size: 28rpx;
+}
+.picker-value {
+  color: #4CAF50;
+  font-size: 28rpx;
+}
+
+.result-card {
+  text-align: center;
+  margin-top: 24rpx;
+}
+.result-title {
+  font-size: 28rpx;
+  color: #9BA89B;
+}
+.result-value {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #4CAF50;
+  margin: 12rpx 0;
+}
+.result-unit {
+  font-size: 28rpx;
+}
+
+.save-btn {
+  margin: 40rpx 24rpx 0;
+}
+
+/* —— 首次引导卡片 —— */
+.first-tip {
+  display: flex;
+  align-items: center;
+  margin: 8rpx 24rpx 20rpx;
+  padding: 20rpx 24rpx;
+  background: #E8F5E9;
+  border-radius: 16rpx;
+}
+.tip-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+.tip-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #2D3A2D;
+  line-height: 1.5;
+}
+
+/* —— 可选字段：多选标签 —— */
+.field.multi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.field.multi .field-label {
+  margin-bottom: 16rpx;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  background: #F5F9F2;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+  border: 2rpx solid transparent;
+}
+.tag.active {
+  background: #4CAF50;
+  color: #fff;
+  border-color: #2E7D32;
+}

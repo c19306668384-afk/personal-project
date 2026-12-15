@@ -1,0 +1,115 @@
+<!-- pages/weight-record/weight-record.wxml 体重记录与变化曲线 -->
+<view class="page">
+
+  <!-- 顶部状态卡：最新/目标/变化 -->
+  <view class="stat-card card">
+    <view class="stat-main">
+      <view class="stat-num-wrap">
+        <text class="stat-num">{{ latestWeight != null ? latestWeight : '--' }}</text>
+        <text class="stat-unit">kg</text>
+      </view>
+      <view class="stat-label">最新体重</view>
+    </view>
+    <view class="stat-detail">
+      <view class="stat-row">
+        <text class="stat-key">目标体重</text>
+        <text class="stat-val">{{ targetWeight != null ? targetWeight + ' kg' : '未设置' }}</text>
+      </view>
+      <view class="stat-row" wx:if="{{ latestWeight != null }}">
+        <text class="stat-key">较首次</text>
+        <text class="stat-val {{ diffFromFirst > 0 ? 'up' : (diffFromFirst < 0 ? 'down' : '') }}">
+          {{ diffFromFirst > 0 ? '+' + diffFromFirst : diffFromFirst }} kg
+        </text>
+      </view>
+      <view class="stat-row" wx:if="{{ diffToTarget != null }}">
+        <text class="stat-key">距目标</text>
+        <text class="stat-val {{ diffToTarget > 0 ? 'down' : 'up' }}">
+          {{ diffToTarget > 0 ? '还差 ' + diffToTarget + ' kg' : '已达成 🎉' }}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日录入 -->
+  <view class="entry-card card">
+    <view class="entry-title">记录今日体重</view>
+    <view class="entry-row">
+      <view class="entry-input-wrap">
+        <input class="entry-input" type="digit" placeholder="输入体重" value="{{ todayInput }}"
+               placeholder-class="ph" bindinput="onInput" />
+        <text class="entry-unit">kg</text>
+      </view>
+      <button class="btn-primary entry-btn" bindtap="onSave" loading="{{ saving }}"
+              disabled="{{ saving }}">保存</button>
+    </view>
+    <view class="entry-date text-sub">日期：{{ todayDate }}</view>
+  </view>
+
+  <!-- 折线图 -->
+  <view class="chart-card card">
+    <view class="chart-head">
+      <text class="chart-title">体重变化曲线</text>
+      <text class="chart-count text-sub">{{ records.length }} 条记录</text>
+    </view>
+    <view class="chart-wrap" wx:if="{{ chart }}">
+      <view class="chart-plot" style="width: {{ chart.w }}px; height: {{ chart.h }}px;">
+
+        <!-- 横向网格线 + Y 轴刻度 -->
+        <block wx:for="{{ chart.yTicks }}" wx:key="val">
+          <view class="grid-line"
+                style="left: {{ chart.padL }}px; top: {{ item.y }}px; width: {{ chart.cw }}px;"></view>
+          <text class="y-label"
+                style="top: {{ item.y }}px; width: {{ chart.padL - 6 }}px;">{{ item.val }}</text>
+        </block>
+
+        <!-- 目标体重虚线 -->
+        <block wx:if="{{ chart.targetLine }}">
+          <view class="target-line"
+                style="left: {{ chart.padL }}px; top: {{ chart.targetLine.y }}px; width: {{ chart.cw }}px;"></view>
+          <text class="target-label"
+                style="left: {{ chart.padL + chart.cw - 32 }}px; top: {{ chart.targetLine.y - 18 }}px;">目标 {{ targetWeight }}</text>
+        </block>
+
+        <!-- 目标超出当前可视范围时的方向提示 -->
+        <text wx:if="{{ chart.targetHint }}" class="target-hint">{{ chart.targetHint.text }}</text>
+
+        <!-- 折线：细长条旋转成斜线 -->
+        <view wx:for="{{ chart.segments }}" wx:key="i" class="seg"
+              style="left: {{ item.left }}px; top: {{ item.top }}px; width: {{ item.len }}px; transform: rotate({{ item.angle }}deg);"></view>
+
+        <!-- 数据点 -->
+        <view wx:for="{{ chart.points }}" wx:key="date" class="dot"
+              style="left: {{ item.x }}px; top: {{ item.y }}px;"></view>
+
+        <!-- X 轴日期 -->
+        <text wx:for="{{ chart.xLabels }}" wx:key="i" class="x-label"
+              style="left: {{ item.x }}px; top: {{ chart.padT + chart.ch + 6 }}px;">{{ item.label }}</text>
+
+      </view>
+    </view>
+    <view class="chart-empty text-sub" wx:else>还没有体重记录，先在下方记录第一条吧</view>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="list-card card" wx:if="{{ records.length }}">
+    <view class="chart-head">
+      <text class="chart-title">历史记录</text>
+    </view>
+    <view class="rec-row" wx:for="{{ records }}" wx:key="date">
+      <view class="rec-date">
+        <text class="rec-date-main">{{ item.date }}</text>
+      </view>
+      <view class="rec-weight">{{ item.weight }} kg</view>
+      <view class="rec-del" data-date="{{ item.date }}" bindtap="onRemove">删除</view>
+    </view>
+  </view>
+
+  <!-- 空态：无档案引导 -->
+  <view class="empty-card card" wx:if="{{ profile === false }}">
+    <view class="empty-text">还没有设置身体档案</view>
+    <view class="empty-sub text-sub">设置身高/体重/目标后，体重曲线更有参考价值</view>
+    <button class="btn-primary empty-btn" bindtap="goSetupProfile">去设置档案</button>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

@@ -1,0 +1,217 @@
+/* pages/shopping-list/shopping-list.wxss 购物清单 */
+.page {
+  background: #F5F9F2;
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+/* 汇总卡 */
+.summary-card {
+  background: #4CAF50;
+  padding: 32rpx 32rpx 24rpx;
+  color: #fff;
+}
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.summary-date {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.summary-progress {
+  flex: 1;
+  margin-left: 32rpx;
+}
+.progress-bar {
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: #FFB74D;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+}
+.summary-count {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  opacity: 0.95;
+  text-align: right;
+}
+.summary-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32rpx;
+  margin-top: 16rpx;
+}
+.act-link {
+  font-size: 26rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+}
+.act-link.warn {
+  background: rgba(255, 183, 77, 0.35);
+}
+
+/* 餐次筛选 */
+.filter-row {
+  white-space: nowrap;
+  padding: 20rpx 16rpx 8rpx;
+}
+.filter-chip {
+  display: inline-block;
+  padding: 10rpx 30rpx;
+  margin: 8rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.filter-chip.active {
+  background: #4CAF50;
+  color: #fff;
+}
+
+/* 空态 */
+.empty-card {
+  margin: 48rpx 24rpx;
+  padding: 64rpx 32rpx;
+  text-align: center;
+}
+.empty-text {
+  font-size: 30rpx;
+  color: #2D3A2D;
+  font-weight: 600;
+}
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+}
+.text-sub {
+  color: #9BA89B;
+  font-size: 24rpx;
+}
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+}
+
+/* 分组 */
+.cat-group {
+  margin: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+.cat-head {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  background: #E8F5E9;
+}
+.cat-icon {
+  font-size: 30rpx;
+  margin-right: 12rpx;
+}
+.cat-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  flex: 1;
+}
+.cat-count {
+  font-size: 22rpx;
+}
+
+/* 食材行 */
+.ing-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 28rpx;
+  border-top: 1rpx solid #F0F4EE;
+}
+.check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid #CBD5CB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #fff;
+}
+.check.on {
+  background: #4CAF50;
+  border-color: #4CAF50;
+}
+.ing-info {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+.ing-name {
+  font-size: 28rpx;
+  color: #2D3A2D;
+}
+.ing-name.done {
+  text-decoration: line-through;
+  color: #9BA89B;
+}
+.ing-amount {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+}
+.ing-meals {
+  display: flex;
+  gap: 8rpx;
+}
+.meal-tag {
+  font-size: 20rpx;
+  color: #4CAF50;
+  background: #E8F5E9;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+/* 底部操作条 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+.bottom-count {
+  font-size: 26rpx;
+  color: #2D3A2D;
+}
+.bottom-btn {
+  margin: 0;
+  padding: 0 48rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+}
+.btn-primary {
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+}

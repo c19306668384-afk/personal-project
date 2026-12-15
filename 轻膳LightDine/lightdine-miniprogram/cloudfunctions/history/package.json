@@ -1,0 +1,9 @@
+{
+  "name": "history",
+  "version": "1.0.0",
+  "description": "用户浏览历史（按 openid + recipeId 去重）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,93 @@
+<!-- pages/index/index.wxml 首页·推荐 -->
+<view class="page">
+
+  <!-- 搜索框 -->
+  <view class="search-bar" bindtap="goSearch">
+    <text class="search-icon">🔍</text>
+    <text class="search-placeholder">搜索菜名 / 食材 / 热量</text>
+  </view>
+
+  <!-- 问候 + 今日目标 -->
+  <view class="greet card" bindtap="goProfileSetup">
+    <view class="greet-title">
+      <text>{{ nickname ? '早安，' + nickname : '早安' }} 👋</text>
+    </view>
+    <view class="greet-target">
+      <text>今日目标：{{ dailyCalorieTarget }} 千卡</text>
+      <text class="text-sub">（点击可调整）</text>
+    </view>
+  </view>
+
+  <!-- 今日推荐（按热量目标） -->
+  <view class="section-title">今日推荐</view>
+  <scroll-view class="daily-scroll" scroll-x>
+    <!-- 骨架屏 -->
+    <block wx:if="{{ loading }}">
+      <view class="daily-card skeleton" wx:for="{{ [1,2,3,4] }}" wx:key="*this">
+        <view class="daily-img sk-box"></view>
+        <view class="daily-name sk-line"></view>
+        <view class="daily-cal sk-line sk-line-sm"></view>
+      </view>
+    </block>
+    <!-- 真实数据 -->
+    <view class="daily-card"
+          wx:if="{{ !loading }}"
+          wx:for="{{ dailyRecipes }}"
+          wx:key="id"
+          data-id="{{ item.id }}"
+          bindtap="goDetail">
+      <view class="daily-img">
+        <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+        <text wx:else class="img-placeholder">🍽️</text>
+      </view>
+      <view class="daily-name">{{ item.name }}</view>
+      <view class="daily-cal nutri-tag">{{ item.calories }} 千卡</view>
+    </view>
+  </scroll-view>
+
+  <!-- 按工具找食谱（核心亮点） -->
+  <view class="section-title">按你的工具找食谱</view>
+  <view class="tool-grid">
+    <view class="tool-item"
+          wx:for="{{ tools }}"
+          wx:key="id"
+          data-id="{{ item.id }}"
+          data-name="{{ item.name }}"
+          bindtap="goTool">
+      <view class="tool-icon">
+        <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFit" lazy-load />
+        <text wx:else>{{ item.icon }}</text>
+      </view>
+      <view class="tool-name">{{ item.name }}</view>
+    </view>
+  </view>
+
+  <!-- 热门食谱 -->
+  <view class="section-title">热门食谱</view>
+  <view class="hot-list card skeleton" wx:if="{{ loading }}" wx:for="{{ [1,2,3,4] }}" wx:key="*this">
+    <view class="hot-info">
+      <view class="hot-name sk-line"></view>
+      <view class="hot-meta">
+        <text class="sk-line sk-line-sm"></text>
+        <text class="sk-line sk-line-sm"></text>
+      </view>
+    </view>
+    <view class="hot-cal sk-line sk-line-sm"></view>
+  </view>
+  <view class="hot-list card"
+        wx:if="{{ !loading }}"
+        wx:for="{{ hotRecipes }}"
+        wx:key="id"
+        data-id="{{ item.id }}"
+        bindtap="goDetail">
+    <view class="hot-info">
+      <view class="hot-name">{{ item.name }}</view>
+      <view class="hot-meta">
+        <text class="hot-tool">{{ item.tool }}</text>
+        <text class="hot-tag">{{ item.tag }}</text>
+      </view>
+    </view>
+    <view class="hot-cal nutri-tag">{{ item.calories }} 千卡</view>
+  </view>
+
+</view>

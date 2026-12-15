@@ -1,0 +1,9 @@
+{
+  "name": "plan",
+  "version": "1.0.0",
+  "description": "用户每日三餐计划（按 openid + 日期存取，含一键生成）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

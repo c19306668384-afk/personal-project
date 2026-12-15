@@ -1,0 +1,68 @@
+<!-- pages/shopping-list/shopping-list.wxml 购物清单 -->
+<view class="page">
+
+  <!-- 顶部汇总卡 -->
+  <view class="summary-card">
+    <view class="summary-row">
+      <view class="summary-date">{{ dateLabel }} 三餐食材</view>
+      <view class="summary-progress">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{ totalCount ? (checkedCount / totalCount * 100) : 0 }}%"></view>
+        </view>
+        <text class="summary-count">{{ checkedCount }}/{{ totalCount }} 已勾选</text>
+      </view>
+    </view>
+    <view class="summary-actions" wx:if="{{ hasSource }}">
+      <text class="act-link" bindtap="onToggleAll">{{ allChecked ? '取消全选' : '全选' }}</text>
+      <text class="act-link warn" bindtap="onClear">清空勾选</text>
+      <text class="act-link" bindtap="onRefresh">🔄 刷新</text>
+    </view>
+  </view>
+
+  <!-- 餐次筛选 -->
+  <view class="filter-row" wx:if="{{ hasSource }}">
+    <view class="filter-chip {{ mealFilter === 'all' ? 'active' : '' }}" data-filter="all" bindtap="onMealFilter">全部</view>
+    <view class="filter-chip {{ mealFilter === 'breakfast' ? 'active' : '' }}" data-filter="breakfast" bindtap="onMealFilter">早餐</view>
+    <view class="filter-chip {{ mealFilter === 'lunch' ? 'active' : '' }}" data-filter="lunch" bindtap="onMealFilter">午餐</view>
+    <view class="filter-chip {{ mealFilter === 'dinner' ? 'active' : '' }}" data-filter="dinner" bindtap="onMealFilter">晚餐</view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty-card card" wx:if="{{ !loading && !hasSource }}">
+    <view class="empty-text">还没有生成今日三餐计划</view>
+    <view class="empty-sub text-sub">先去「计划」页一键生成三餐，再来生成购物清单</view>
+    <button class="empty-cta" bindtap="goPlan">去生成三餐</button>
+  </view>
+  <view class="empty-card card" wx:if="{{ loading }}">
+    <view class="empty-text text-sub">正在读取今日计划...</view>
+  </view>
+
+  <!-- 分组清单 -->
+  <view class="cat-group" wx:for="{{ groupsView }}" wx:key="cat" wx:if="{{ hasSource }}">
+    <view class="cat-head">
+      <text class="cat-icon">{{ item.icon }}</text>
+      <text class="cat-name">{{ item.cat }}</text>
+      <text class="cat-count text-sub">{{ item.items.length }} 项</text>
+    </view>
+    <view class="ing-row" wx:for="{{ item.items }}" wx:for-item="ing" wx:key="index"
+          data-cat="{{ item.cat }}" data-name="{{ ing.name }}" data-unit="{{ ing.unit }}" bindtap="onToggle">
+      <view class="check {{ ing.checked ? 'on' : '' }}">
+        <text wx:if="{{ ing.checked }}">✓</text>
+      </view>
+      <view class="ing-info">
+        <text class="ing-name {{ ing.checked ? 'done' : '' }}">{{ ing.name }}</text>
+        <text class="ing-amount text-sub">{{ ing.amount }}{{ ing.unit }}</text>
+      </view>
+      <view class="ing-meals">
+        <text class="meal-tag" wx:for="{{ ing.mealTypes }}" wx:for-item="mt" wx:key="index">{{ mt }}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部固定操作条 -->
+  <view class="bottom-bar" wx:if="{{ hasSource }}">
+    <text class="bottom-count">{{ checkedCount }} / {{ totalCount }} 已买</text>
+    <button class="btn-primary bottom-btn" bindtap="onRefresh">去购物完成</button>
+  </view>
+
+</view>

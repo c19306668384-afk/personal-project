@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>体重变化曲线 · 布局预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 16px 48px;
+    background: #E9EFE6;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+  }
+  .note {
+    max-width: 400px; font-size: 13px; line-height: 1.7; color: #46523F;
+    background: #fff; border-radius: 12px; padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(45,58,45,.08);
+  }
+  .note b { color: #2D3A2D; }
+  .note code { background: #F1F6EE; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  /* —— 模拟小程序 375pt 视口 —— */
+  .phone {
+    width: 375px; background: #F5F9F2; border-radius: 18px;
+    padding: 10px 12px; box-shadow: 0 6px 24px rgba(45,58,45,.14);
+  }
+  .card {
+    background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(45,58,45,.05);
+  }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .chart-title { font-size: 14px; font-weight: 600; color: #2D3A2D; }
+  .chart-count { font-size: 11px; color: #9BA89B; }
+
+  /* —— 以下样式与 weight-record.wxss 一致 —— */
+  .chart-wrap { width: 100%; display: flex; justify-content: center; }
+  .chart-plot { position: relative; }
+  .grid-line  { position: absolute; height: 1px; background: #E8EFE2; }
+  .y-label {
+    position: absolute; display: block; left: 0; height: 20px; line-height: 20px;
+    margin-top: -10px; text-align: right; font-size: 10px; color: #9BA89B; overflow: hidden;
+  }
+  .target-label { position: absolute; display: block; font-size: 10px; color: #FFB74D; }
+  .target-hint {
+    position: absolute; display: block; top: 0; right: 0; padding: 0 2px;
+    font-size: 10px; color: #FFB74D; background: rgba(255,255,255,.85); border-radius: 2px;
+  }
+  .seg {
+    position: absolute; height: 3px; margin-top: -1.5px; background: #4CAF50;
+    border-radius: 2px; transform-origin: 0 50%;
+  }
+  .dot {
+    position: absolute; width: 9px; height: 9px; margin-left: -4.5px; margin-top: -4.5px;
+    border-radius: 50%; background: #fff; border: 2px solid #4CAF50;
+  }
+  .x-label {
+    position: absolute; display: block; width: 60px; margin-left: -30px;
+    text-align: center; font-size: 10px; color: #9BA89B;
+  }
+
+  /* 上方两张卡片的简化示意（仅说明不再被曲线压住） */
+  .mini { display: flex; align-items: center; }
+  .mini .num { font-size: 32px; font-weight: 700; color: #2D3A2D; }
+  .mini .unit { font-size: 12px; color: #9BA89B; margin-left: 3px; }
+  .mini .lbl { font-size: 11px; color: #9BA89B; margin-top: 4px; }
+  .mini .right { flex: 1; padding-left: 18px; border-left: 1px solid #E8EFE2; }
+  .mini .row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; }
+  .mini .k { color: #6B7B6B; }
+  .mini .v { color: #2D3A2D; font-weight: 600; }
+  .mini .v.down { color: #4CAF50; }
+</style>
+</head>
+<body>
+
+<div class="note">
+  <b>这是纯前端布局预览</b>（不是小程序本身），用与 <code>weight-record.wxml / .wxss</code> 完全相同的结构与数值渲染，
+  用来说明修复后的效果：<br>
+  ① 曲线严格画在「体重变化曲线」卡片内部，不再压到上方卡片；<br>
+  ② Y 轴刻度、网格线、数据点、日期标签各就各位；<br>
+  ③ 目标 40kg 超出当前显示区间，改为右上角「↓ 目标 40.0kg」方向提示。
+</div>
+
+<div class="phone">
+
+  <!-- 卡1：状态卡（示意） -->
+  <div class="card mini">
+    <div style="text-align:center; padding-right:12px; border-right:1px solid #E8EFE2; width:100px;">
+      <span class="num">41.9</span><span class="unit">kg</span>
+      <div class="lbl">最新体重</div>
+    </div>
+    <div class="right">
+      <div class="row"><span class="k">目标体重</span><span class="v">40 kg</span></div>
+      <div class="row"><span class="k">较首次</span><span class="v down">-0.6 kg</span></div>
+      <div class="row"><span class="k">距目标</span><span class="v down">还差 1.9 kg</span></div>
+    </div>
+  </div>
+
+  <!-- 卡2：今日录入（示意） -->
+  <div class="card">
+    <div style="font-size:14px;font-weight:600;color:#2D3A2D;margin-bottom:8px;">记录今日体重</div>
+    <div style="display:flex;align-items:center;">
+      <div style="flex:1;height:40px;background:#F5F9F2;border-radius:7px;display:flex;align-items:center;padding:0 10px;">
+        <span style="font-size:17px;font-weight:600;color:#2D3A2D;">41.9</span>
+        <span style="font-size:13px;color:#9BA89B;margin-left:4px;">kg</span>
+      </div>
+      <div style="margin-left:10px;height:40px;line-height:40px;padding:0 22px;border-radius:7px;background:#4CAF50;color:#fff;font-size:14px;">保存</div>
+    </div>
+    <div style="font-size:11px;color:#9BA89B;margin-top:6px;">日期：2026-09-28</div>
+  </div>
+
+  <!-- 卡3：体重变化曲线（真实结构） -->
+  <div class="card">
+    <div class="chart-head">
+      <span class="chart-title">体重变化曲线</span>
+      <span class="chart-count">2 条记录</span>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-plot" style="width:327px;height:183px;">
+
+        <!-- 网格线 + Y 轴刻度 -->
+        <div class="grid-line" style="left:36px;top:155px;width:279px;"></div>
+        <span class="y-label" style="top:155px;width:30px;">41.7</span>
+
+        <div class="grid-line" style="left:36px;top:120.2px;width:279px;"></div>
+        <span class="y-label" style="top:120.2px;width:30px;">42.0</span>
+
+        <div class="grid-line" style="left:36px;top:85.5px;width:279px;"></div>
+        <span class="y-label" style="top:85.5px;width:30px;">42.2</span>
+
+        <div class="grid-line" style="left:36px;top:50.8px;width:279px;"></div>
+        <span class="y-label" style="top:50.8px;width:30px;">42.5</span>
+
+        <div class="grid-line" style="left:36px;top:16px;width:279px;"></div>
+        <span class="y-label" style="top:16px;width:30px;">42.7</span>
+
+        <!-- 目标超出范围 → 方向提示 -->
+        <span class="target-hint">↓ 目标 40.0kg</span>
+
+        <!-- 折线 -->
+        <div class="seg" style="left:36px;top:43.8px;width:291.2px;transform:rotate(16.6deg);"></div>
+
+        <!-- 数据点 -->
+        <div class="dot" style="left:36px;top:43.8px;"></div>
+        <div class="dot" style="left:315px;top:127.2px;"></div>
+
+        <!-- X 轴日期 -->
+        <span class="x-label" style="left:36px;top:161px;">09-21</span>
+        <span class="x-label" style="left:315px;top:161px;">09-28</span>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note" style="max-width:400px;">
+  <b>多数据点效果</b>（8 条记录，同样宽度）也会被正确约束在卡片内：数据点 y 坐标落在 16 ~ 155 之间，
+  即绘图区内，不会溢出。
+</div>
+
+</body>
+</html>

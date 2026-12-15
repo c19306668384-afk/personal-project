@@ -1,0 +1,80 @@
+<!-- pages/preferences/preferences.wxml 饮食偏好与禁忌 -->
+<view class="page">
+
+  <view class="head">
+    <view class="head-title">饮食偏好与禁忌</view>
+    <view class="head-sub text-sub">根据你的喜好与忌口，个性化推荐食谱、避开过敏食材</view>
+  </view>
+
+  <!-- 首次设置引导（从登录弹窗进入） -->
+  <view class="first-tip card" wx:if="{{ isFirstSetup }}">
+    <text class="tip-icon">👋</text>
+    <text class="tip-text">欢迎加入轻膳！选好你的饮食偏好，我们会据此为你推荐更合适的减肥餐。</text>
+  </view>
+
+  <!-- 饮食偏好（保留方框选择） -->
+  <view class="field card multi">
+    <view class="field-label">饮食偏好</view>
+    <view class="tag-list">
+      <view wx:for="{{ dietOptions }}" wx:key="index"
+            class="tag {{ dietActive[index] ? 'active' : '' }}"
+            data-val="{{ item }}" data-index="{{ index }}" bindtap="onToggleDiet">{{ item }}</view>
+    </view>
+  </view>
+
+  <!-- 过敏原 / 禁忌（搜索框 + 常见食物方框） -->
+  <view class="field card multi">
+    <view class="field-label">过敏原 / 禁忌</view>
+    <view class="search-row">
+      <input class="search-input" placeholder="搜索过敏原，如：海鲜、花生…"
+             value="{{ allergyKeyword }}" bindinput="onAllergyInput" confirm-type="search" />
+      <view class="search-clear" wx:if="{{ allergyKeyword }}" bindtap="clearAllergySearch">清除</view>
+    </view>
+
+    <!-- 已选标签（不受搜索影响，始终显示） -->
+    <view class="tag-list selected-list" wx:if="{{ allergySelected.length > 0 }}">
+      <view wx:for="{{ allergySelected }}" wx:key="index"
+            class="tag active selected-tag"
+            data-val="{{ item }}" data-index="{{ -1 }}" bindtap="onToggleAllergy">{{ item }} ✕</view>
+    </view>
+
+    <!-- 过滤后的可选项 -->
+    <view class="tag-list" wx:if="{{ allergyOptions.length > 0 }}">
+      <view wx:for="{{ allergyOptions }}" wx:key="index"
+            class="tag {{ allergyActive[index] ? 'active' : '' }}"
+            data-val="{{ item }}" data-index="{{ index }}" bindtap="onToggleAllergy">{{ item }}</view>
+    </view>
+    <view class="no-result" wx:else>未找到匹配的过敏原</view>
+  </view>
+
+  <!-- 食材偏好（搜索框 + 常见食物方框） -->
+  <view class="field card multi">
+    <view class="field-label">食材偏好</view>
+    <view class="search-row">
+      <input class="search-input" placeholder="搜索食材，如：鸡胸肉、虾…"
+             value="{{ foodKeyword }}" bindinput="onFoodInput" confirm-type="search" />
+      <view class="search-clear" wx:if="{{ foodKeyword }}" bindtap="clearFoodSearch">清除</view>
+    </view>
+
+    <!-- 已选标签（不受搜索影响，始终显示） -->
+    <view class="tag-list selected-list" wx:if="{{ foodSelected.length > 0 }}">
+      <view wx:for="{{ foodSelected }}" wx:key="index"
+            class="tag active selected-tag"
+            data-val="{{ item }}" data-index="{{ -1 }}" bindtap="onToggleFood">{{ item }} ✕</view>
+    </view>
+
+    <!-- 过滤后的可选项 -->
+    <view class="tag-list" wx:if="{{ foodOptions.length > 0 }}">
+      <view wx:for="{{ foodOptions }}" wx:key="index"
+            class="tag {{ foodActive[index] ? 'active' : '' }}"
+            data-val="{{ item }}" data-index="{{ index }}" bindtap="onToggleFood">{{ item }}</view>
+    </view>
+    <view class="no-result" wx:else>未找到匹配的食材</view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="onSave"
+          loading="{{ saving }}" disabled="{{ saving }}">
+    {{ saving ? '保存中…' : '保存偏好' }}
+  </button>
+
+</view>

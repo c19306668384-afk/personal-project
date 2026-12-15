@@ -1,0 +1,46 @@
+<!-- pages/tools/tools.wxml 工具分类页 -->
+<view class="page">
+
+  <view class="tool-head">
+    <image wx:if="{{ tool.img }}" class="tool-icon-large" src="{{ tool.img }}" mode="aspectFit" />
+    <text wx:else class="tool-icon-large">{{ tool.icon }}</text>
+    <view class="tool-info">
+      <view class="tool-title">{{ tool.name }}食谱</view>
+      <view class="tool-count text-sub">共 {{ recipes.length }} 道</view>
+    </view>
+  </view>
+
+  <!-- 筛选：排序 / 热量 -->
+  <view class="filter-row">
+    <view class="filter-chip {{ sortBy === 'default' ? 'active' : '' }}"
+          data-sort="default" bindtap="onSort">推荐</view>
+    <view class="filter-chip {{ sortBy === 'cal' ? 'active' : '' }}"
+          data-sort="cal" bindtap="onSort">热量 ↑</view>
+    <view class="filter-chip {{ sortBy === 'time' ? 'active' : '' }}"
+          data-sort="time" bindtap="onSort">时长 ↑</view>
+  </view>
+
+  <!-- 食谱列表 -->
+  <view class="recipe-list">
+    <view class="recipe-item card" wx:for="{{ recipes }}" wx:key="id"
+          data-id="{{ item.id }}" bindtap="goDetail">
+      <view class="recipe-img">
+        <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+        <text wx:else class="img-ph">🍽️</text>
+      </view>
+      <view class="recipe-info">
+        <view class="recipe-name">{{ item.name }}</view>
+        <view class="recipe-meta">
+          <text class="meta-tag">{{ item.tag }}</text>
+          <text class="meta-time">{{ item.time }} 分钟</text>
+        </view>
+      </view>
+      <view class="recipe-cal nutri-tag">{{ item.calories }} 千卡</view>
+    </view>
+
+    <view wx:if="{{ recipes.length === 0 }}" class="empty">
+      <text>该工具下暂无食谱</text>
+    </view>
+  </view>
+
+</view>

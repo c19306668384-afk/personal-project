@@ -1,0 +1,109 @@
+/**app.wxss - 轻膳 LightDine 全局样式（清新自然系：浅绿+白）**/
+page {
+  /* 品牌色板 */
+  --primary: #4CAF50;        /* 主绿 */
+  --primary-light: #A5D6A7;  /* 浅绿 */
+  --primary-bg: #F5F9F2;     /* 页面浅绿背景 */
+  --white: #FFFFFF;
+  --text-main: #2D3A2D;      /* 主文字深灰绿 */
+  --text-sub: #9BA89B;       /* 次要文字灰绿 */
+  --accent-orange: #FFB74D;  /* 点缀暖橙 */
+
+  background-color: var(--primary-bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+               "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--white);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 通用主按钮 */
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 通用标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 24rpx 32rpx 12rpx;
+}
+
+/* 通用副文本 */
+.text-sub {
+  color: var(--text-sub);
+  font-size: 24rpx;
+}
+
+/* 营养数值标签 */
+.nutri-tag {
+  display: inline-block;
+  background: var(--primary-bg);
+  color: var(--primary);
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* 空态 CTA 按钮（复用于收藏/历史/购物清单/社区等空状态） */
+.empty-cta {
+  margin-top: 32rpx;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 16rpx 48rpx;
+  line-height: 1.4;
+}
+.empty-cta::after {
+  border: none;
+}
+
+/* 骨架屏通用样式（首页/食谱库/搜索等加载态） */
+.sk-box {
+  background: #E8EFE4;
+  border-radius: 12rpx;
+}
+.sk-line {
+  background: #E8EFE4;
+  border-radius: 8rpx;
+  height: 28rpx;
+  display: block;
+  width: 100%;
+}
+.sk-line-sm {
+  height: 22rpx;
+  width: 60%;
+}
+/* 骨架闪动动画 */
+@keyframes sk-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+.skeleton .sk-box,
+.skeleton .sk-line {
+  animation: sk-pulse 1.2s ease-in-out infinite;
+}

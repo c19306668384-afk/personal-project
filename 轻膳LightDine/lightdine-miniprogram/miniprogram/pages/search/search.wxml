@@ -1,0 +1,64 @@
+<!-- pages/search/search.wxml 搜索页 -->
+<view class="page">
+
+  <view class="search-head">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input"
+             placeholder="搜索菜名 / 食材 / 热量"
+             value="{{ keyword }}"
+             confirm-type="search"
+             bindinput="onInput"
+             bindconfirm="onSearch" />
+      <text wx:if="{{ keyword }}" class="clear-btn" bindtap="onClear">✕</text>
+    </view>
+    <text class="cancel" bindtap="onCancel">取消</text>
+  </view>
+
+  <!-- 历史搜索 -->
+  <view wx:if="{{ history.length > 0 && !keyword }}">
+    <view class="section-title">
+      <text>历史搜索</text>
+      <text class="clear-history" bindtap="onClearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <view class="history-chip" wx:for="{{ history }}" wx:key="*this"
+            data-key="{{ item }}" bindtap="onHistoryTap">{{ item }}</view>
+    </view>
+  </view>
+
+  <!-- 热门搜索 -->
+  <view wx:if="{{ !keyword }}">
+    <view class="section-title">热门搜索</view>
+    <view class="history-list">
+      <view class="history-chip" wx:for="{{ hotKeywords }}" wx:key="*this"
+            data-key="{{ item }}" bindtap="onHistoryTap">{{ item }}</view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{ keyword }}">
+    <view class="section-title">搜索结果（{{ results.length }}）</view>
+    <view class="recipe-list">
+      <view class="recipe-item card" wx:for="{{ results }}" wx:key="id"
+            data-id="{{ item.id }}" bindtap="goDetail">
+        <view class="recipe-img">
+          <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+          <text wx:else class="img-ph">🍽️</text>
+        </view>
+        <view class="recipe-info">
+          <view class="recipe-name">{{ item.name }}</view>
+          <view class="recipe-meta">
+            <text class="meta-tool">{{ item.tool }}</text>
+          </view>
+        </view>
+        <view class="recipe-cal nutri-tag">{{ item.calories }} 千卡</view>
+      </view>
+
+      <view wx:if="{{ results.length === 0 }}" class="empty">
+        <text>没有找到“{{ keyword }}”相关的食谱</text>
+      </view>
+    </view>
+  </view>
+
+</view>

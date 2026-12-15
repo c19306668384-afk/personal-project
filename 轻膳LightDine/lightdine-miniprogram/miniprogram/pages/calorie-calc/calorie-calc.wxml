@@ -1,0 +1,86 @@
+<!-- pages/calorie-calc/calorie-calc.wxml 卡路里计算器 -->
+<view class="page">
+
+  <!-- 标题卡 -->
+  <view class="hero">
+    <view class="hero-title">每日卡路里计算</view>
+    <view class="hero-sub">用 Mifflin-St Jeor 公式估算你的每日热量需求</view>
+  </view>
+
+  <!-- 输入区 -->
+  <view class="card">
+    <view class="section-title">基本信息</view>
+
+    <!-- 性别 -->
+    <view class="field">
+      <view class="label">性别</view>
+      <view class="seg">
+        <view class="seg-item {{gender==='male'?'active':''}}" bindtap="onSelectGender" data-val="male">男</view>
+        <view class="seg-item {{gender==='female'?'active':''}}" bindtap="onSelectGender" data-val="female">女</view>
+      </view>
+    </view>
+
+    <!-- 三列输入 -->
+    <view class="row3">
+      <view class="cell">
+        <view class="label">身高 (cm)</view>
+        <input class="input" type="digit" value="{{height}}" bindinput="onInputHeight" placeholder="170" />
+      </view>
+      <view class="cell">
+        <view class="label">体重 (kg)</view>
+        <input class="input" type="digit" value="{{weight}}" bindinput="onInputWeight" placeholder="65" />
+      </view>
+      <view class="cell">
+        <view class="label">年龄</view>
+        <input class="input" type="number" value="{{age}}" bindinput="onInputAge" placeholder="25" />
+      </view>
+    </view>
+
+    <!-- 一键带入（未填体重时显示） -->
+    <view class="fill-tip" wx:if="{{!weight}}">
+      <text class="fill-link" bindtap="useProfileWeight">→ 从身体档案带入当前体重</text>
+    </view>
+
+    <!-- 活动量 -->
+    <view class="field">
+      <view class="label">日常活动量</view>
+      <picker mode="selector" range="{{activityOptions}}" value="{{activityIndex}}" bindchange="onActivityChange">
+        <view class="picker-value">{{activityOptions[activityIndex]}} ▾</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="calc">计算我的热量需求</button>
+  </view>
+
+  <!-- 结果区 -->
+  <view class="card result" wx:if="{{hasResult}}">
+    <view class="section-title">你的每日热量需求</view>
+
+    <!-- 维持热量为主数字 -->
+    <view class="main-num">
+      <view class="num">{{tdee}}</view>
+      <view class="num-unit">千卡 / 天（维持）</view>
+    </view>
+
+    <!-- 三档建议 -->
+    <view class="tier-row">
+      <view class="tier loss">
+        <view class="tier-val">{{loss}}</view>
+        <view class="tier-tag">减脂 🔥</view>
+      </view>
+      <view class="tier maintain">
+        <view class="tier-val">{{maintain}}</view>
+        <view class="tier-tag">维持 ⚖️</view>
+      </view>
+      <view class="tier gain">
+        <view class="tier-val">{{gain}}</view>
+        <view class="tier-tag">增肌 💪</view>
+      </view>
+    </view>
+
+    <!-- BMR 说明 -->
+    <view class="bmr-line">基础代谢 BMR：{{bmr}} 千卡（静息状态下维持生命所需）</view>
+    <view class="note">* 减脂档已按维持热量 -300 计算（不低于 1200），增肌档 +300。仅供参考，请结合身体感受调整。</view>
+  </view>
+
+</view>

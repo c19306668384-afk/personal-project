@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计划页 · 餐次操作条 改版对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: #E8EFE4;
+    padding: 32px 16px 60px;
+    color: #2D3A2D;
+  }
+  h1 { font-size: 17px; margin-bottom: 4px; }
+  .hint { font-size: 12px; color: #6E7C6E; margin-bottom: 24px; line-height: 1.7; }
+  .pair { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+  .col { width: 375px; }
+  .col-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; padding-left: 4px; }
+  .col-title .bad { color: #D9534F; }
+  .col-title .good { color: #3E9B45; }
+
+  /* 小程序 750rpx = 375px，即 1rpx = 0.5px */
+  .phone { background: #F5F9F2; border-radius: 20px; padding: 12px 0 16px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .meal-list { padding: 0 12px; }
+  .card { background: #fff; border-radius: 10px; padding: 12px; margin: 4px 0; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .meal-head { display: flex; align-items: center; justify-content: space-between; }
+  .meal-type { font-size: 14px; font-weight: 700; }
+  .meal-sum { font-size: 12px; color: #6E7C6E; }
+  .dish-row { display: flex; align-items: center; gap: 6px; padding: 7px 0; border-top: 1px solid #F0F4F0; }
+  .dish-main { flex: 1; min-width: 0; }
+  .dish-name { font-size: 14px; font-weight: 600; }
+  .dish-meta { font-size: 11px; color: #6E7C6E; margin-top: 2px; }
+  .dish-check { flex-shrink: 0; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #F0F3EF; color: #9BA89B; font-size: 13px; }
+  .dish-del { flex-shrink: 0; width: 20px; height: 20px; line-height: 20px; text-align: center; color: #B8C4B8; font-size: 15px; }
+
+  /* ===== 改版前 ===== */
+  .old-actions { display: flex; align-items: center; gap: 4px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #F0F4F0; }
+  .old-edit { color: #4CAF50; font-size: 13px; padding: 4px 10px; }
+  .old-eaten { font-size: 12px; color: #9BA89B; padding: 4px 8px; background: #F0F3EF; border-radius: 12px; }
+
+  /* ===== 改版后 ===== */
+  .meal-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #F0F4F0; }
+  .meal-actions-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .meal-btn {
+    flex-shrink: 0; font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: 14px;
+    color: #3E9B45; background: #fff; border: 0.5px solid #CBE5C4;
+    box-shadow: 0 1px 3px rgba(76,175,80,.10); white-space: nowrap;
+  }
+  .meal-btn.tap { background: #EDF7EA; border-color: #A9D79F; box-shadow: none; }
+  .meal-eaten { flex-shrink: 0; font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: 14px; color: #7E8C7E; background: #F4F7F2; border: 0.5px solid #E4EBE1; white-space: nowrap; }
+  .meal-eaten.on { color: #fff; background: #4CAF50; border-color: #4CAF50; }
+
+  .row-labels { margin-top: 26px; }
+  .row-labels table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .row-labels th, .row-labels td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #D6E2CE; vertical-align: top; }
+  .row-labels th { color: #4A584A; font-weight: 700; background: #DCE8D6; }
+  .row-labels td:first-child { width: 88px; font-weight: 700; color: #3E9B45; }
+  .note { margin-top: 18px; font-size: 12px; line-height: 1.9; color: #4A584A; background: #fff; border-left: 3px solid #4CAF50; padding: 12px 14px; border-radius: 6px; }
+  .note b { color: #2D3A2D; }
+</style>
+</head>
+<body>
+
+<h1>计划页 · 餐次操作条 改版对比</h1>
+<p class="hint">左：改版前（纯绿文字 + 近白胶囊，没有边界，挤在卡片上）｜右：改版后（白底 + 绿描边胶囊，功能按钮成组靠左、状态开关单独靠右）</p>
+
+<div class="pair">
+
+  <!-- 改版前 -->
+  <div class="col">
+    <div class="col-title"><span class="bad">✕ 改版前</span></div>
+    <div class="phone">
+      <div class="meal-list">
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">午餐 🌤️</span><span class="meal-sum">530 / 687 千卡</span></div>
+          <div class="dish-row">
+            <span class="dish-check">○</span>
+            <div class="dish-main"><div class="dish-name">香煎鸡胸糙米饭</div><div class="dish-meta">350 千卡 · 蛋白 32g</div></div>
+            <span class="dish-del">×</span>
+          </div>
+          <div class="dish-row">
+            <span class="dish-check">○</span>
+            <div class="dish-main"><div class="dish-name">微波炉燕麦杯</div><div class="dish-meta">180 千卡 · 蛋白 8g</div></div>
+            <span class="dish-del">×</span>
+          </div>
+          <div class="old-actions">
+            <span class="old-edit">替换整餐</span>
+            <span class="old-edit">+ 加一道</span>
+            <span class="old-eaten">整餐标记</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 改版后 -->
+  <div class="col">
+    <div class="col-title"><span class="good">✓ 改版后</span></div>
+    <div class="phone">
+      <div class="meal-list">
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">午餐 🌤️</span><span class="meal-sum">530 / 687 千卡</span></div>
+          <div class="dish-row">
+            <span class="dish-check">○</span>
+            <div class="dish-main"><div class="dish-name">香煎鸡胸糙米饭</div><div class="dish-meta">350 千卡 · 蛋白 32g</div></div>
+            <span class="dish-del">×</span>
+          </div>
+          <div class="dish-row">
+            <span class="dish-check">○</span>
+            <div class="dish-main"><div class="dish-name">微波炉燕麦杯</div><div class="dish-meta">180 千卡 · 蛋白 8g</div></div>
+            <span class="dish-del">×</span>
+          </div>
+          <div class="meal-actions">
+            <div class="meal-actions-left">
+              <span class="meal-btn">替换整餐</span>
+              <span class="meal-btn">+ 加一道</span>
+            </div>
+            <span class="meal-eaten">整餐标记</span>
+          </div>
+        </div>
+
+        <!-- 已打卡状态 -->
+        <div class="card">
+          <div class="meal-head"><span class="meal-type">晚餐 🌙</span><span class="meal-sum">380 / 515 千卡</span></div>
+          <div class="dish-row">
+            <span class="dish-check">✓</span>
+            <div class="dish-main"><div class="dish-name">西兰花炒虾仁</div><div class="dish-meta">260 千卡 · 蛋白 28g</div></div>
+            <span class="dish-del">×</span>
+          </div>
+          <div class="meal-actions">
+            <div class="meal-actions-left">
+              <span class="meal-btn">替换整餐</span>
+              <span class="meal-btn tap">+ 加一道</span>
+            </div>
+            <span class="meal-eaten on">✓ 整餐已吃</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row-labels">
+  <table>
+    <thead><tr><th>问题</th><th>原因</th><th>改法</th></tr></thead>
+    <tbody>
+      <tr><td>白色不明显</td><td>卡片本身是白底，按钮再填白就等于没填；原来用的 #F0F3EF 也接近白色</td><td>白色靠描边界定：加 <code>1rpx solid #CBE5C4</code> 绿描边 + 极淡投影</td></tr>
+      <tr><td>排版松散</td><td>三个 <code>&lt;text&gt;</code> 挤在 flex-start，gap 只有 8rpx，且没有分组</td><td>左侧「替换/加菜」成一组靠左，右侧「整餐标记」单独靠右，<code>space-between</code> 分栏</td></tr>
+      <tr><td>容易挤出边界</td><td>文字元素没设 <code>flex-shrink: 0</code> 和 <code>white-space: nowrap</code></td><td>三个胶囊都加，右边界不再被顶出去</td></tr>
+      <tr><td>看不出能不能点</td><td>纯文字没有按压反馈</td><td>加 <code>hover-class</code>，按下变浅绿底</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note">
+  <b>层级处理：</b>「替换整餐」「加一道」是功能操作 → 白底绿字描边，一眼看出可点；「整餐标记」是状态开关 → 灰绿弱化，勾选后整块翻绿。这样一行里三个按钮不会互相抢注意力。<br>
+  <b>尺寸：</b>统一 24rpx 字号、14rpx/22rpx 内边距、28rpx 圆角，三个按钮视觉重量一致。整行宽度约 466rpx，卡片内宽 654rpx，留有余量。
+</div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "seed",
+  "version": "1.0.0",
+  "description": "轻膳LightDine 数据初始化云函数：向 categories / ingredients 集合批量写入初始数据（绕过云控制台导入的网络不稳定问题）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

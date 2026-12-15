@@ -1,0 +1,47 @@
+<!-- pages/favorites/favorites.wxml 我的收藏 -->
+<view class="page">
+
+  <view wx:if="{{ !hasUser }}" class="empty-state">
+    <text class="empty-icon">⭐</text>
+    <view class="empty-text">请先登录后再查看收藏</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{ list.length === 0 && !loading }}" class="empty-state">
+      <text class="empty-icon">⭐</text>
+      <view class="empty-text">还没有收藏的食谱</view>
+      <view class="empty-hint text-sub">在食谱详情页点击 ☆ 即可收藏</view>
+      <button class="empty-cta" bindtap="goRecipes">去食谱库逛逛</button>
+    </view>
+
+    <view wx:if="{{ loading && list.length === 0 }}" class="empty-state">
+      <view class="empty-text">加载中…</view>
+    </view>
+
+    <view class="recipe-list">
+      <view class="recipe-item card"
+            wx:for="{{ list }}"
+            wx:key="id"
+            data-id="{{ item.id }}"
+            data-name="{{ item.name }}"
+            bindtap="goDetail"
+            bindlongpress="onItemLongPress">
+        <view class="recipe-img">
+          <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+          <text wx:else class="img-ph">🍽️</text>
+        </view>
+        <view class="recipe-info">
+          <view class="recipe-name">{{ item.name }}</view>
+          <view class="recipe-meta">
+            <text class="meta-tool">{{ item.tool }}</text>
+            <text class="meta-tag" wx:if="{{ item.tag }}">{{ item.tag }}</text>
+          </view>
+        </view>
+        <view class="recipe-cal nutri-tag">{{ item.calories }} 千卡</view>
+      </view>
+    </view>
+
+    <view class="list-tip text-sub" wx:if="{{ list.length > 0 }}">长按可取消收藏</view>
+  </block>
+
+</view>
