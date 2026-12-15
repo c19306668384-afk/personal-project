@@ -1,0 +1,272 @@
+/* pages/weight-record/weight-record.wxss 体重记录与变化曲线 */
+.page {
+  min-height: 100vh;
+  background: #F5F9F2;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(45, 58, 45, 0.04);
+}
+
+/* —— 状态卡 —— */
+.stat-card {
+  display: flex;
+  align-items: center;
+}
+.stat-main {
+  flex: 0 0 auto;
+  width: 200rpx;
+  text-align: center;
+  padding-right: 24rpx;
+  margin-right: 24rpx;
+  border-right: 1rpx solid #E8EFE2;
+  box-sizing: border-box;
+}
+.stat-num-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+.stat-num {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  line-height: 1;
+}
+.stat-unit {
+  font-size: 24rpx;
+  color: #9BA89B;
+  margin-left: 6rpx;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #9BA89B;
+  margin-top: 8rpx;
+}
+.stat-detail {
+  flex: 1;
+  min-width: 0;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+.stat-key {
+  font-size: 24rpx;
+  color: #6B7B6B;
+}
+.stat-val {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.stat-val.up { color: #E8833A; }
+.stat-val.down { color: #4CAF50; }
+
+/* —— 今日录入 —— */
+.entry-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+  margin-bottom: 16rpx;
+}
+.entry-row {
+  display: flex;
+  align-items: center;
+}
+.entry-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #F5F9F2;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  height: 80rpx;
+}
+.entry-input {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.ph { color: #C4CEC4; }
+.entry-unit {
+  font-size: 26rpx;
+  color: #9BA89B;
+  margin-left: 8rpx;
+}
+.entry-btn {
+  margin-left: 20rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 44rpx;
+  font-size: 28rpx;
+  border-radius: 14rpx;
+}
+.entry-date {
+  font-size: 22rpx;
+  margin-top: 12rpx;
+}
+
+/* —— 折线图 —— */
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.chart-count {
+  font-size: 22rpx;
+}
+.chart-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+/* 绘图区：内部元素全部绝对定位，坐标系与 JS 算出的 px 完全一致 */
+.chart-plot {
+  position: relative;
+}
+.grid-line {
+  position: absolute;
+  height: 1px;
+  background: #E8EFE2;
+}
+.y-label {
+  position: absolute;
+  display: block;
+  left: 0;
+  height: 20px;
+  line-height: 20px;
+  margin-top: -10px;
+  text-align: right;
+  font-size: 10px;
+  color: #9BA89B;
+  overflow: hidden;
+}
+.target-line {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed #FFB74D;
+}
+.target-label {
+  position: absolute;
+  display: block;
+  font-size: 10px;
+  color: #FFB74D;
+}
+.target-hint {
+  position: absolute;
+  display: block;
+  top: 0;
+  right: 0;
+  padding: 0 4rpx;
+  font-size: 10px;
+  color: #FFB74D;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 4rpx;
+}
+/* 斜线：一条细长条旋转到两点连线方向，transform-origin 固定在起点 */
+.seg {
+  position: absolute;
+  height: 3px;
+  margin-top: -1.5px;
+  background: #4CAF50;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+/* 数据点：白心绿边，顺带盖住斜线接头 */
+.dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #4CAF50;
+  box-sizing: border-box;
+}
+.x-label {
+  position: absolute;
+  display: block;
+  width: 60px;
+  margin-left: -30px;
+  text-align: center;
+  font-size: 10px;
+  color: #9BA89B;
+}
+.chart-empty {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+}
+
+/* —— 历史列表 —— */
+.rec-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #F2F6EE;
+}
+.rec-row:last-child { border-bottom: none; }
+.rec-date {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #6B7B6B;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rec-weight {
+  flex: 0 0 auto;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+  margin-left: 16rpx;
+  margin-right: 24rpx;
+}
+.rec-del {
+  flex: 0 0 auto;
+  font-size: 24rpx;
+  color: #C0392B;
+  padding: 8rpx 12rpx;
+}
+
+/* —— 空态 —— */
+.empty-card {
+  text-align: center;
+  padding: 48rpx 24rpx;
+}
+.empty-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.empty-sub {
+  font-size: 24rpx;
+  margin-top: 10rpx;
+  margin-bottom: 24rpx;
+}
+.empty-btn {
+  width: 320rpx;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+}
+
+.text-sub { color: #9BA89B; }
+.bottom-space { height: 40rpx; }

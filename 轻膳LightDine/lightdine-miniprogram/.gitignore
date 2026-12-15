@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+**/node_modules/
+
+# 微信开发者工具自动生成
+project.private.config.json
+miniprogram_npm/
+
+# 构建产物
+dist/
+build/
+
+# 本地存储 / 缓存
+storage/
+.DS_Store
+
+# 日志
+*.log

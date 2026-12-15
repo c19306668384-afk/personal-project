@@ -1,0 +1,171 @@
+/* pages/my-posts/my-posts.wxss 我的投稿
+  复用 community 的帖子卡 / 弹窗样式，仅新增头部「我的投稿 + 去发帖」按钮
+  用 @import 一次性引入，避免重复维护 */
+@import "../community/community.wxss";
+
+/* 我的投稿头部：左标题+副标题，右上【🔔 通知徽章 + 📝 去发帖】 */
+.my-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16rpx 24rpx;
+  padding: 24rpx 28rpx;
+}
+.head-left {
+  flex: 1;
+  min-width: 0;
+}
+.head-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-left: 16rpx;
+}
+.head-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  display: block;
+}
+.head-sub {
+  font-size: 24rpx;
+  margin-top: 6rpx;
+  display: block;
+}
+.head-bell {
+  position: relative;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F9F2;
+  border: 2rpx solid #A5D6A7;
+  border-radius: 50%;
+  font-size: 30rpx;
+}
+.head-bell:active {
+  background: #E8F5E9;
+}
+.bell-badge {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  padding: 0 8rpx;
+  background: #E57373;
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  text-align: center;
+  border: 2rpx solid #fff;
+  box-sizing: border-box;
+}
+.head-cta {
+  flex: 0 0 auto;
+  background: #4CAF50;
+  color: #fff;
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 帖子卡片头像区域：把中间文字「用户+时间」包成一个 main 块，
+   这样右上角删除按钮能挤到最右边 */
+.post-user-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+}
+/* 头像块本身也要留出右边距，让 main 之后还能挤下删除按钮 */
+.post-user .post-avatar {
+  margin-right: 16rpx;
+}
+/* 删除按钮：绝对定位在卡片右上角 */
+.post-delete {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5F9F2;
+  border-radius: 50%;
+  font-size: 28rpx;
+  z-index: 2;
+}
+.post-delete:active {
+  background: #FFEBEE;
+}
+
+/* 删除确认弹窗（简单居中卡片） */
+.delete-sheet {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  width: 560rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx 32rpx;
+  box-shadow: 0 12rpx 48rpx rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.delete-sheet.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+.delete-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+.delete-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  margin-bottom: 16rpx;
+}
+.delete-desc {
+  font-size: 26rpx;
+  color: #6B7B6B;
+  line-height: 1.6;
+  margin-bottom: 36rpx;
+}
+.delete-actions {
+  display: flex;
+  gap: 20rpx;
+}
+.delete-cancel,
+.delete-confirm {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+}
+.delete-cancel {
+  background: #F5F9F2;
+  color: #4CAF50;
+}
+.delete-confirm {
+  background: #E57373;
+  color: #fff;
+}
+.delete-confirm.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}

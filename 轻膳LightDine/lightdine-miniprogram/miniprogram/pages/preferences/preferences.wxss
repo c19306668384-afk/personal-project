@@ -1,0 +1,118 @@
+/* pages/preferences/preferences.wxss */
+.page {
+  padding-bottom: 80rpx;
+}
+
+.head {
+  padding: 32rpx 32rpx 8rpx;
+}
+.head-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+.head-sub {
+  margin-top: 8rpx;
+}
+
+/* 首次引导提示 */
+.first-tip {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #E8F5E9;
+  border-left: 6rpx solid #4CAF50;
+}
+.tip-icon {
+  font-size: 40rpx;
+}
+.tip-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #2D3A2D;
+  line-height: 1.6;
+}
+
+/* 多选标签 */
+.field {
+  margin: 12rpx 24rpx;
+}
+.field.multi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.field-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  background: #F5F9F2;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+  border: 2rpx solid #E0E8DD;
+}
+/* 选中高亮：纯色强对比，!important 兜底避免被覆盖 */
+.tag.active {
+  background: #4CAF50 !important;
+  color: #ffffff !important;
+  border-color: #2E7D32 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4rpx 12rpx #2E7D32 !important;
+}
+
+/* 搜索框 */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+.search-input {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  padding: 0 24rpx;
+  background: #F5F9F2;
+  border: 2rpx solid #E0E8DD;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+}
+.search-clear {
+  padding: 12rpx 20rpx;
+  font-size: 26rpx;
+  color: #4CAF50;
+  background: #E8F5E9;
+  border-radius: 24rpx;
+}
+
+/* 已选标签区（置顶展示，点击可移除） */
+.selected-list {
+  margin-bottom: 12rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #E8F0E6;
+}
+.selected-tag {
+  opacity: 0.92;
+}
+
+/* 搜索有结果时的提示 */
+.no-result {
+  font-size: 24rpx;
+  color: #999;
+  padding: 12rpx 4rpx;
+}
+
+.save-btn {
+  margin: 40rpx 24rpx 0;
+}

@@ -1,0 +1,49 @@
+<!-- pages/history/history.wxml 浏览历史 -->
+<view class="page">
+
+  <view wx:if="{{ !hasUser }}" class="empty-state">
+    <text class="empty-icon">🕐</text>
+    <view class="empty-text">请先登录后再查看历史</view>
+  </view>
+
+  <block wx:else>
+    <view class="topbar" wx:if="{{ list.length > 0 }}">
+      <text class="text-sub">最近浏览</text>
+      <text class="clear-btn" bindtap="onClear">清空</text>
+    </view>
+
+    <view wx:if="{{ list.length === 0 && !loading }}" class="empty-state">
+      <text class="empty-icon">🕐</text>
+      <view class="empty-text">还没有浏览记录</view>
+      <view class="empty-hint text-sub">看过食谱后会出现在这里</view>
+      <button class="empty-cta" bindtap="goRecipes">去食谱库逛逛</button>
+    </view>
+
+    <view wx:if="{{ loading && list.length === 0 }}" class="empty-state">
+      <view class="empty-text">加载中…</view>
+    </view>
+
+    <view class="recipe-list">
+      <view class="recipe-item card"
+            wx:for="{{ list }}"
+            wx:key="id"
+            data-id="{{ item.id }}"
+            bindtap="goDetail">
+        <view class="recipe-img">
+          <image wx:if="{{ item.img }}" src="{{ item.img }}" mode="aspectFill" lazy-load />
+          <text wx:else class="img-ph">🍽️</text>
+        </view>
+        <view class="recipe-info">
+          <view class="recipe-name">{{ item.name }}</view>
+          <view class="recipe-meta">
+            <text class="meta-tool">{{ item.tool }}</text>
+            <text class="meta-tag" wx:if="{{ item.tag }}">{{ item.tag }}</text>
+          </view>
+          <view class="recipe-time text-sub">{{ item.viewedAt }}</view>
+        </view>
+        <view class="recipe-cal nutri-tag">{{ item.calories }} 千卡</view>
+      </view>
+    </view>
+  </block>
+
+</view>

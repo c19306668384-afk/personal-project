@@ -1,0 +1,57 @@
+<!-- pages/notifications/notifications.wxml 互动消息中心 -->
+<view class="page">
+
+  <!-- 头部：标题 + 简介（无操作按钮，纯说明） -->
+  <view class="noti-head card">
+    <view class="head-left">
+      <text class="head-title">消息中心</text>
+      <text class="head-sub text-sub">别人对你的帖子的点赞与评论</text>
+    </view>
+    <view class="head-icon">🔔</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{ loading && notifications.length === 0 }}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 通知列表 -->
+  <view class="noti-list" wx:else>
+    <view class="noti-card card {{ item.isNew ? 'is-new' : '' }}" wx:for="{{ notifications }}" wx:key="idx"
+          data-id="{{ item.postId }}" bindtap="goPost">
+      <view class="noti-avatar {{ item.type === 'like' ? 'like' : 'comment' }}">
+        <image wx:if="{{ item.isAvatarImage }}" class="noti-avatar-img" src="{{ item.actorAvatar }}" mode="aspectFill" lazy-load />
+        <text wx:else>{{ item.actorAvatar }}</text>
+      </view>
+      <view class="noti-body">
+        <view class="noti-line1">
+          <text class="noti-nick">{{ item.actorNickname }}</text>
+          <text class="noti-action">{{ item.actionText }}</text>
+        </view>
+        <view class="noti-comment" wx:if="{{ item.type === 'comment' }}">"{{ item.commentText }}"</view>
+        <view class="noti-post-preview">《{{ item.postContent }}》</view>
+        <view class="noti-time">
+          <text class="noti-dot" wx:if="{{ item.isNew }}"></text>{{ item.timeText }}
+        </view>
+      </view>
+      <view class="noti-tag {{ item.type === 'like' ? 'tag-like' : 'tag-comment' }}">
+        {{ item.type === 'like' ? '♥' : '💬' }}
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{ !loading && notifications.length === 0 }}">
+    <text class="empty-icon">📭</text>
+    <text>暂无互动消息，去社区发帖，等别人来赞吧！</text>
+    <button class="empty-cta" bindtap="goCommunity">去社区看看</button>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="more" wx:if="{{ notifications.length > 0 }}">
+    <text wx:if="{{ loading }}">加载中...</text>
+    <text wx:elif="{{ hasMore }}">上拉加载更多</text>
+    <text wx:elif="{{ !hasMore && notifications.length >= 20 }}">已经到底啦</text>
+  </view>
+
+</view>

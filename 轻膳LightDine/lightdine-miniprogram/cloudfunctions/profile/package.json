@@ -1,0 +1,9 @@
+{
+  "name": "profile",
+  "version": "1.0.0",
+  "description": "用户身体档案读写（按 openid）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

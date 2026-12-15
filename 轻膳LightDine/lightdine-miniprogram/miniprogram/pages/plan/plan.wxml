@@ -1,0 +1,174 @@
+<!-- pages/plan/plan.wxml 计划·健康管理 -->
+<view class="page">
+
+  <!-- 入口：身体档案 / 卡路里计算器 -->
+  <view class="entry-row">
+    <view class="entry-card" bindtap="goProfileSetup">
+      <text class="entry-icon">📋</text>
+      <text>身体档案</text>
+    </view>
+    <view class="entry-card" bindtap="goCalorieCalc">
+      <text class="entry-icon">🧮</text>
+      <text>卡路里计算器</text>
+    </view>
+  </view>
+
+  <!-- 今日热量进度 -->
+  <view class="card progress-card">
+    <view class="progress-head">
+      <text>今日目标 {{ dailyCalorieTarget }} 千卡</text>
+      <text class="text-sub">已吃 {{ eaten }} 千卡</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{ progressPct }}%"></view>
+    </view>
+    <view class="progress-foot text-sub">剩余 {{ remain }} 千卡</view>
+    <!-- 今日搭配的营养 vs 目标。
+         注意口径：这一行是「计划」
+         （全天所有菜加起来），不是「已吃」；已吃以上方进度条为准。
+         所以热量格的橙色只在「真的吃超了」时才亮，计划超目标只给弱提示。 -->
+    <view class="macro-title" wx:if="{{ nutritionTarget }}">
+      <text>今日搭配 · 计划 vs 目标</text>
+      <text class="macro-hint">勾选「已吃」才计入上方进度</text>
+    </view>
+    <view class="macro-row" wx:if="{{ nutritionTarget }}">
+      <view class="macro-item">
+        <text class="macro-val {{ macroOver ? 'over' : (macroPlanOver ? 'plan-over' : '') }}">{{ planCal }}</text>
+        <text class="macro-lab text-sub">目标 {{ dailyCalorieTarget }} 千卡</text>
+      </view>
+      <view class="macro-item">
+        <text class="macro-val">{{ planProtein }}</text>
+        <text class="macro-lab text-sub">目标 {{ nutritionTarget.protein }}g 蛋白</text>
+      </view>
+      <view class="macro-item">
+        <text class="macro-val">{{ planCarb }}</text>
+        <text class="macro-lab text-sub">目标 {{ nutritionTarget.carb }}g 碳水</text>
+      </view>
+      <view class="macro-item">
+        <text class="macro-val">{{ planFat }}</text>
+        <text class="macro-lab text-sub">目标 {{ nutritionTarget.fat }}g 脂肪</text>
+      </view>
+    </view>
+    <view class="macro-foot" wx:if="{{ nutritionTarget && macroOver }}">
+      <text>已吃 {{ eaten }} 千卡，超出目标 {{ eaten - dailyCalorieTarget }} 千卡</text>
+    </view>
+  </view>
+
+  <!-- 今日三餐计划 -->
+  <view class="section-title">今日三餐计划</view>
+
+  <!-- 暂无计划 -->
+  <view class="empty-card card" wx:if="{{ !hasPlan && !loadingPlan }}">
+    <view class="empty-text">今天还没有安排三餐</view>
+    <view class="empty-sub text-sub">根据你的身体档案和饮食偏好，一键生成健康搭配</view>
+    <button class="btn-primary generate-btn" bindtap="onGenerate" loading="{{ generating }}"
+            disabled="{{ generating }}">✨ 一键生成三餐</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="empty-card card" wx:elif="{{ loadingPlan }}">
+    <view class="empty-text text-sub">正在加载今日计划...</view>
+  </view>
+
+  <!-- 已有计划：每餐可以有多道菜 -->
+  <view class="meal-list" wx:else>
+    <view class="meal-card card" wx:for="{{ meals }}" wx:key="type">
+      <!-- 餐次标题 + 该餐热量小计（超出该餐目标就标橙） -->
+      <view class="meal-head">
+        <text class="meal-type">{{ item.label }}</text>
+        <text class="meal-sum text-sub {{ item.targetCal && item.sumCal > item.targetCal ? 'over' : '' }}">
+          {{ item.sumCal }} / {{ item.targetCal }} 千卡
+        </text>
+      </view>
+
+      <!-- 该餐的每道菜 -->
+      <view class="dish-row" wx:for="{{ item.recipes }}" wx:for-item="dish" wx:for-index="di" wx:key="_id">
+        <!-- 菜品缩略图：快照缺图时由 fillDishImgs 回食谱库补齐，补不到才退化成 🍽️ 占位 -->
+        <view class="dish-img" bindtap="goMealDetail" data-id="{{ dish._id }}">
+          <image wx:if="{{ dish.img }}" src="{{ dish.img }}" mode="aspectFill" lazy-load />
+          <text wx:else class="dish-img-ph">🍽️</text>
+        </view>
+        <view class="dish-main" bindtap="goMealDetail" data-id="{{ dish._id }}">
+          <view class="dish-name">{{ dish.name }}</view>
+          <view class="dish-meta text-sub">
+            {{ dish.nutrition.energy }} 千卡 · 蛋白 {{ dish.nutrition.protein }}g · {{ dish.time }} 分钟
+          </view>
+        </view>
+        <text class="dish-check {{ dish.eaten ? 'on' : '' }}" bindtap="onToggleDish"
+              data-type="{{ item.type }}" data-idx="{{ di }}">{{ dish.eaten ? '✓' : '○' }}</text>
+        <text class="dish-del" wx:if="{{ item.recipes.length > 1 }}" bindtap="onRemoveDish"
+              data-type="{{ item.type }}" data-idx="{{ di }}">×</text>
+      </view>
+
+      <view class="meal-none text-sub" wx:if="{{ item.recipes.length === 0 }}">未安排，点下方「选择」挑一道</view>
+
+      <!-- 操作条：左侧「替换/加菜」是功能按钮，右侧「整餐标记」是状态开关，分两组摆放 -->
+      <view class="meal-actions">
+        <view class="meal-actions-left">
+          <view class="meal-btn" hover-class="meal-btn--tap" hover-stay-time="80"
+                bindtap="onEditMeal" data-type="{{ item.type }}">
+            {{ item.recipes.length ? '替换整餐' : '选择' }}
+          </view>
+          <view class="meal-btn" hover-class="meal-btn--tap" hover-stay-time="80"
+                wx:if="{{ item.recipes.length }}" bindtap="onAddDish" data-type="{{ item.type }}">+ 加一道</view>
+        </view>
+        <view class="meal-eaten {{ item.eaten ? 'on' : '' }}" hover-class="meal-eaten--tap" hover-stay-time="80"
+              wx:if="{{ item.recipes.length }}" bindtap="onToggleMeal" data-type="{{ item.type }}">
+          {{ item.eaten ? '✓ 整餐已吃' : '整餐标记' }}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮：仅在已有计划时显示（重新生成 / 购物清单） -->
+  <view class="action-row" wx:if="{{ hasPlan }}">
+    <button class="btn-primary action-btn" bindtap="onGenerate" loading="{{ generating }}"
+            disabled="{{ generating }}">🔄 重新生成</button>
+    <button class="btn-primary action-btn outline" bindtap="onShoppingList">🛒 购物清单</button>
+  </view>
+
+  <!-- 本周激励可视化：热量趋势 + 打卡天数 -->
+  <view class="section-title">本周数据</view>
+
+  <view class="card week-card">
+    <view class="week-card-head">
+      <text class="week-title">🔥 本周已吃热量趋势</text>
+      <text class="text-sub week-hint">绿=预算内 · 橙=超支 · 虚线=目标</text>
+    </view>
+    <!-- 柱状图 -->
+    <view class="chart-box">
+      <canvas type="2d" id="weekChart" class="week-chart" style="width: {{ chartW }}px; height: {{ chartH }}px;"></canvas>
+    </view>
+    <!-- 空态：一周都没记录时给出引导 -->
+    <view class="week-empty" wx:if="{{ !loadingWeek && weekNoCal }}">
+      <text class="text-sub">本周还没有热量记录，先安排一顿健康餐吧～</text>
+    </view>
+  </view>
+
+  <!-- 打卡天数徽章区 -->
+  <view class="streak-row">
+    <view class="card streak-card">
+      <text class="streak-num">{{ weekStreak }}</text>
+      <text class="streak-label text-sub">连续打卡(天)</text>
+    </view>
+    <view class="card streak-card">
+      <text class="streak-num">{{ weekChecked }}<text class="streak-den">/{{ weekTotal }}</text></text>
+      <text class="streak-label text-sub">本周打卡</text>
+    </view>
+    <view class="card streak-card" bindtap="goWeightRecord">
+      <text class="streak-num">📈</text>
+      <text class="streak-label text-sub">体重记录</text>
+    </view>
+  </view>
+
+  <!-- 今日打卡 -->
+  <view class="card checkin-card">
+    <view class="checkin-title">今日打卡</view>
+    <view class="checkin-sub text-sub">完成三餐后点一下，连续打卡能帮你看清坚持的成果 ✨</view>
+    <button class="btn-primary checkin-btn {{ checkedIn ? 'done' : '' }}"
+            bindtap="onCheckin">
+      {{ checkedIn ? '✅ 今日已打卡' : '✅ 我吃完了' }}
+    </button>
+  </view>
+
+</view>

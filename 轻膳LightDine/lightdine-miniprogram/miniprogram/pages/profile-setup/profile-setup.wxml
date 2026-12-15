@@ -1,0 +1,90 @@
+<!-- pages/profile-setup/profile-setup.wxml 身体档案设置 -->
+<view class="page">
+
+  <view class="head">
+    <view class="head-title">设置你的身体档案</view>
+    <view class="head-sub text-sub">用于计算每日热量目标，并个性化推荐食谱</view>
+  </view>
+
+  <!-- 首次设置引导（从登录弹窗进入） -->
+  <view class="first-tip card" wx:if="{{ isFirstSetup }}">
+    <text class="tip-icon">👋</text>
+    <text class="tip-text">欢迎加入轻膳！先填好你的身体档案，我们会算出你的每日热量目标，再为你推荐合适的减肥餐。</text>
+  </view>
+
+  <!-- ============ 必填信息 ============ -->
+  <view class="section-title">基本信息（必填）</view>
+
+  <!-- 性别 -->
+  <view class="field card">
+    <view class="field-label">性别</view>
+    <view class="field-options">
+      <view class="option {{ gender === 'male' ? 'active' : '' }}"
+            data-val="male" bindtap="onSelectGender">男</view>
+      <view class="option {{ gender === 'female' ? 'active' : '' }}"
+            data-val="female" bindtap="onSelectGender">女</view>
+    </view>
+  </view>
+
+  <!-- 年龄 -->
+  <view class="field card">
+    <view class="field-label">年龄</view>
+    <input class="field-input" type="number" placeholder="请输入年龄"
+           value="{{ age }}" bindinput="onInputAge" />
+  </view>
+
+  <!-- 身高 -->
+  <view class="field card">
+    <view class="field-label">身高（cm）</view>
+    <input class="field-input" type="number" placeholder="请输入身高"
+           value="{{ height }}" bindinput="onInputHeight" />
+  </view>
+
+  <!-- 体重 -->
+  <view class="field card">
+    <view class="field-label">体重（kg）</view>
+    <input class="field-input" type="digit" placeholder="请输入体重"
+           value="{{ weight }}" bindinput="onInputWeight" />
+  </view>
+
+  <!-- 活动水平 -->
+  <view class="field card">
+    <view class="field-label">活动水平</view>
+    <picker mode="selector" range="{{ activityOptions }}"
+            value="{{ activityIndex }}" bindchange="onActivityChange">
+      <view class="picker-value">{{ activityOptions[activityIndex] }} ›</view>
+    </picker>
+  </view>
+
+  <!-- 目标 -->
+  <view class="field card">
+    <view class="field-label">目标</view>
+    <picker mode="selector" range="{{ goalOptions }}"
+            value="{{ goalIndex }}" bindchange="onGoalChange">
+      <view class="picker-value">{{ goalOptions[goalIndex] }} ›</view>
+    </picker>
+  </view>
+
+  <!-- ============ 可选信息 ============ -->
+  <view class="section-title">可选信息</view>
+
+  <!-- 目标体重 -->
+  <view class="field card">
+    <view class="field-label">目标体重（kg）</view>
+    <input class="field-input" type="digit" placeholder="可选"
+           value="{{ targetWeight }}" bindinput="onInputTargetWeight" />
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="card result-card" wx:if="{{ calculatedTarget > 0 }}">
+    <view class="result-title">你的每日热量目标</view>
+    <view class="result-value">{{ calculatedTarget }} <text class="result-unit">千卡</text></view>
+    <view class="result-sub text-sub">基于 Mifflin-St Jeor 公式估算</view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="onSave"
+          loading="{{ saving }}" disabled="{{ saving }}">
+    {{ saving ? '保存中…' : '保存到云端' }}
+  </button>
+
+</view>

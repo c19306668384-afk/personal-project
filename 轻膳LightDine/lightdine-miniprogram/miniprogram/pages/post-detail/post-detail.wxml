@@ -1,0 +1,94 @@
+<!-- pages/post-detail/post-detail.wxml 单帖详情页 -->
+<view class="page">
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{ loading && !post }}">
+    <text>加载中...</text>
+  </view>
+
+  <block wx:if="{{ post }}">
+    <!-- 帖子卡：复用 community 帖子卡结构，post-detail 强调阅读 -->
+    <view class="post-card card detail-card">
+      <view class="post-user">
+        <view class="post-avatar {{ post.isOfficial ? 'official' : '' }}">
+          <image wx:if="{{ post.isAvatarImage }}" class="post-avatar-img" src="{{ post.avatar }}" mode="aspectFill" />
+          <text wx:else>{{ post.avatar }}</text>
+        </view>
+        <view class="post-user-main">
+          <view class="post-nick">
+            {{ post.nickname }}
+            <text class="official-tag" wx:if="{{ post.isOfficial }}">官方</text>
+          </view>
+          <view class="post-time">{{ post.timeText }}</view>
+        </view>
+        <!-- 删除按钮（仅作者可见，catchtap 防止冒泡到卡片） -->
+        <view class="post-delete" wx:if="{{ isOwner }}" catchtap="onDeletePost">🗑️</view>
+      </view>
+
+      <view class="post-content detail-content" wx:if="{{ post.content }}">{{ post.content }}</view>
+
+      <!-- 图片网格 -->
+      <view class="post-imgs imgs-{{ post.images.length }}" wx:if="{{ post.images.length > 0 }}">
+        <image
+          class="post-img"
+          wx:for="{{ post.images }}"
+          wx:for-item="img"
+          wx:for-index="imgIdx"
+          wx:key="imgIdx"
+          src="{{ img }}"
+          mode="aspectFill"
+          data-src="{{ img }}"
+          data-urls="{{ post.images }}"
+          catchtap="previewImage"
+          lazy-load
+        />
+      </view>
+
+      <view class="post-actions">
+        <view class="action {{ post.liked ? 'liked' : '' }}" catchtap="onLike">
+          <text class="action-icon">{{ post.liked ? '❤️' : '🤍' }}</text>
+          <text>{{ post.likeCount }}</text>
+        </view>
+        <view class="action">
+          <text class="action-icon">💬</text>
+          <text>{{ post.commentCount }}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评论区（始终在卡片下方展示，无需弹窗） -->
+    <view class="comments-section card">
+      <view class="comments-title">💬 评论 {{ post.commentCount }}</view>
+      <view class="comment-item" wx:for="{{ comments }}" wx:key="_id">
+        <view class="c-avatar">
+          <image wx:if="{{ item.isAvatarImage }}" class="c-avatar-img" src="{{ item.avatar }}" mode="aspectFill" lazy-load />
+          <text wx:else>{{ item.avatar }}</text>
+        </view>
+        <view class="c-body">
+          <view class="c-nick">{{ item.nickname }}</view>
+          <view class="c-content">{{ item.content }}</view>
+          <view class="c-time">{{ item.timeText }}</view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{ comments.length === 0 }}">还没有评论，来说点什么吧</view>
+    </view>
+  </block>
+
+</view>
+
+<!-- 底部固定评论输入栏（避开输入键盘） -->
+<view class="comment-input-bar-fixed" wx:if="{{ post }}">
+  <input
+    class="comment-input"
+    placeholder="说点什么..."
+    value="{{ commentText }}"
+    bindinput="onCommentInput"
+    confirm-type="send"
+    bindconfirm="sendComment"
+    hold-keyboard
+  />
+  <view class="comment-send {{ sending ? 'disabled' : '' }}" bindtap="sendComment">发送</view>
+</view>
+
+
+<!-- 删除确认改用 wx.showModal 原生弹窗：无需自定义样式，且只在作者点 🗑️ 后才出现 -->

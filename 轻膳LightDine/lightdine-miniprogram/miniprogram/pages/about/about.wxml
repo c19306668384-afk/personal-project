@@ -1,0 +1,49 @@
+<!-- pages/about/about.wxml 关于 / 免责声明 -->
+<view class="page">
+  <view class="card hero">
+    <view class="hero-logo">🌱</view>
+    <view class="hero-name">轻膳 LightDine</view>
+    <view class="hero-slogan">按厨房工具找食谱 · 健康减脂不犯愁</view>
+    <view class="hero-ver">版本 1.0.0</view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">关于轻膳</view>
+    <view class="section-body">
+      轻膳是一款面向上班族、学生和健身人群的减肥餐小程序。我们相信健康饮食不必复杂——只需要对的工具、对的食谱、和一点点热量管理的意识。
+    </view>
+    <view class="section-body">
+      核心特色：按厨房工具找食谱（空气炸锅、微波炉、烤箱、电饭煲、蒸锅、平底锅），让「今晚吃什么」不再纠结；搭配热量目标管理和三餐计划，帮你把减脂坚持下去。
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">数据来源</view>
+    <view class="section-body">• 食材营养数据：中国食物成分表（第 6 版）</view>
+    <view class="section-body">• 热量目标估算：Mifflin-St Jeor 公式</view>
+    <view class="section-body">• 食谱与营养数据为参考值，实际以食材品牌、份量为准</view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">免责声明</view>
+    <view class="section-body">
+      1. 本应用提供的所有信息仅供参考，不构成医疗建议。如有特殊健康状况（如糖尿病、孕期、慢性病等），请在改变饮食前咨询医生或注册营养师。
+    </view>
+    <view class="section-body">
+      2. 热量目标与营养数据为算法估算值，个体差异可能导致偏差，请结合自身感受调整。
+    </view>
+    <view class="section-body">
+      3. 社区内容由用户发布，经微信内容安全审核后展示。如发现违规内容，请通过社区举报或联系开发者处理。
+    </view>
+    <view class="section-body">
+      4. 本应用不收集任何敏感个人信息，仅使用微信授权登录获取 openid 用于数据隔离。
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-title">联系我们</view>
+    <view class="section-body">问题反馈 / 食谱投稿 / 合作建议，欢迎在社区发帖或留言。</view>
+  </view>
+
+  <view class="footer">— 愿你吃得轻盈，活得自在 —</view>
+</view>

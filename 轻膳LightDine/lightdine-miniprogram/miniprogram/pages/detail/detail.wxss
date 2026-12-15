@@ -1,0 +1,337 @@
+/* pages/detail/detail.wxss 食谱详情页 */
+.page {
+  padding-bottom: 160rpx; /* 给吸底按钮留空间 */
+}
+
+.cover {
+  position: relative;
+}
+.cover-img {
+  width: 100%;
+  height: 460rpx;
+  background: #EFF4EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cover-img image {
+  width: 100%;
+  height: 100%;
+}
+.cover-ph {
+  font-size: 160rpx;
+}
+.cover-actions {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+.act-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+.act-btn.fav {
+  background: #FFF8F0;
+}
+
+.title-block {
+  padding: 24rpx 24rpx 8rpx;
+}
+.recipe-name {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+.recipe-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+.tag {
+  background: #F5F9F2;
+  color: #4CAF50;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+.recipe-meta {
+  margin-top: 12rpx;
+  display: flex;
+  gap: 8rpx;
+}
+
+/* 营养卡片 */
+.nutrition-card {
+  margin-top: 16rpx;
+}
+.nutrition-grid {
+  display: flex;
+  align-items: center;
+}
+.n-item {
+  flex: 1;
+  text-align: center;
+}
+.n-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+}
+.n-value.protein {
+  color: #4CAF50;
+}
+.n-value.carb {
+  color: #FFB74D;
+}
+.n-value.fat {
+  color: #E57373;
+}
+.n-label {
+  font-size: 24rpx;
+  color: #9BA89B;
+  margin-top: 4rpx;
+}
+.n-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background: #EFF4EC;
+}
+
+/* 食材 */
+.ingredients-card {
+  padding: 0;
+  overflow: hidden;
+}
+.ingredient-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #F0F4F0;
+}
+.ingredient-row:last-child {
+  border-bottom: none;
+}
+.ing-name {
+  font-size: 28rpx;
+}
+.ing-gram {
+  font-size: 28rpx;
+  color: #4CAF50;
+  font-weight: 600;
+}
+.ingredient-empty {
+  padding: 40rpx;
+  text-align: center;
+}
+
+/* 步骤 */
+.step {
+  display: flex;
+  margin-bottom: 24rpx;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  transition: background 0.2s;
+}
+.step.step-active {
+  background: #F5F9F2;
+}
+.step:last-child {
+  margin-bottom: 0;
+}
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  background: #4CAF50;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 44rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+}
+.step-body {
+  flex: 1;
+  min-width: 0;
+}
+.step-text {
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+.step-foot {
+  margin-top: 8rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+.step-timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  background: #EFF4EC;
+  color: #4CAF50;
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 24rpx;
+}
+.step-timer-icon {
+  font-size: 24rpx;
+}
+.steps-empty {
+  padding: 40rpx;
+  text-align: center;
+}
+
+/* 定时器 */
+.timer-block {
+  margin-top: 32rpx;
+  border-top: 1rpx solid #F0F4F0;
+  padding-top: 24rpx;
+  text-align: center;
+}
+.timer-title {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.timer-display {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #4CAF50;
+  margin: 16rpx 0;
+  font-variant-numeric: tabular-nums;
+}
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+}
+.timer-btn {
+  background: #4CAF50;
+  color: #fff;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  padding: 12rpx 40rpx;
+  margin: 0;
+}
+.timer-btn.reset {
+  background: #EFF4EC;
+  color: #2D3A2D;
+}
+
+/* 视频：有视频时渲染 16:9 播放器；没视频时整个区块被 wx:if 隐藏，不占版面 */
+.video-card {
+  padding: 0;
+  overflow: hidden;
+  background: #2D3A2D;
+}
+.recipe-video {
+  display: block;
+  width: 100%;
+  height: 340rpx;
+  border-radius: 16rpx;
+}
+
+/* 评论 */
+.comment {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F4F0;
+}
+.comment:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.comment-user {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+.comment-avatar {
+  font-size: 32rpx;
+}
+/* 昵称占满中间（min-width:0 才能被压缩），把时间顶到最右侧 */
+.comment-nick {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2D3A2D;
+}
+.comment-time {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #A8B5A8;
+}
+.comment-text {
+  font-size: 28rpx;
+  color: #5A6A5A;
+}
+.comments-empty {
+  text-align: center;
+  padding: 40rpx;
+}
+
+/* 评论输入栏：flex 行，输入框占满剩余宽度（min-width:0 防溢出） */
+.comment-input-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F0F4F0;
+}
+.comment-input {
+  flex: 1;
+  min-width: 0;
+  height: 64rpx;
+  background: #F5F9F2;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  color: #2D3A2D;
+}
+.comment-input-ph {
+  color: #A8B5A8;
+}
+.comment-send {
+  flex-shrink: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 32rpx;
+  border-radius: 32rpx;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+/* 空内容时的禁用态：视觉变淡，点击后由 JS 给出「说点什么吧」提示 */
+.comment-send.is-disabled {
+  background: #C8D8C8;
+}
+
+/* 吸底按钮 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+.add-btn {
+  margin: 0;
+}

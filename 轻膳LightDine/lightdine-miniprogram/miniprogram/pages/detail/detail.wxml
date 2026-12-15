@@ -1,0 +1,159 @@
+<!-- pages/detail/detail.wxml 食谱详情页（核心） -->
+<view class="page">
+
+  <!-- 封面大图 -->
+  <view class="cover">
+    <view class="cover-img">
+      <image wx:if="{{ recipe.img }}" src="{{ recipe.img }}" mode="aspectFill" />
+      <text wx:else class="cover-ph">🍽️</text>
+    </view>
+    <view class="cover-actions">
+      <view class="act-btn {{ isFavorited ? 'fav' : '' }}" bindtap="onToggleFavorite">
+        {{ isFavorited ? '⭐' : '☆' }}
+      </view>
+      <view class="act-btn" bindtap="onShare">🔗</view>
+    </view>
+  </view>
+
+  <!-- 菜名 + 标签 -->
+  <view class="title-block">
+    <view class="recipe-name">{{ recipe.name || '菜名' }}</view>
+    <view class="recipe-tags">
+      <text class="tag" wx:for="{{ recipe.tags }}" wx:key="*this">{{ item }}</text>
+    </view>
+    <view class="recipe-meta text-sub">
+      <text>用：{{ recipe.tool || '未标注工具' }}</text>
+      <text>·</text>
+      <text>{{ recipe.time || '--' }} 分钟</text>
+      <text>·</text>
+      <text>一人份</text>
+    </view>
+  </view>
+
+  <!-- 营养卡片（最突出，P0） -->
+  <view class="card nutrition-card">
+    <view class="nutrition-grid">
+      <view class="n-item">
+        <view class="n-value">{{ recipe.nutrition.energy || 0 }}</view>
+        <view class="n-label">千卡</view>
+      </view>
+      <view class="n-divider"></view>
+      <view class="n-item">
+        <view class="n-value protein">{{ recipe.nutrition.protein || 0 }}g</view>
+        <view class="n-label">蛋白质</view>
+      </view>
+      <view class="n-divider"></view>
+      <view class="n-item">
+        <view class="n-value carb">{{ recipe.nutrition.carb || 0 }}g</view>
+        <view class="n-label">碳水</view>
+      </view>
+      <view class="n-divider"></view>
+      <view class="n-item">
+        <view class="n-value fat">{{ recipe.nutrition.fat || 0 }}g</view>
+        <view class="n-label">脂肪</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食材清单 -->
+  <view class="section-title">食材（一人份）</view>
+  <view class="card ingredients-card">
+    <view class="ingredient-row" wx:for="{{ recipe.ingredients }}" wx:key="index">
+      <text class="ing-name">{{ item.name }}</text>
+      <text class="ing-gram">{{ item.amount }}{{ item.unit || 'g' }}</text>
+    </view>
+    <view class="ingredient-empty text-sub" wx:if="{{ !recipe.ingredients || recipe.ingredients.length === 0 }}">
+      食材待补充
+    </view>
+  </view>
+
+  <!-- 制作步骤（图文 + 定时器） -->
+  <view class="section-title">制作步骤</view>
+  <view class="card steps-card">
+    <view class="step {{ timerStepIndex === index && timerRunning ? 'step-active' : '' }}" wx:for="{{ recipe.steps }}" wx:key="index">
+      <view class="step-num">{{ index + 1 }}</view>
+      <view class="step-body">
+        <view class="step-text">{{ item }}</view>
+        <view class="step-foot">
+          <view class="step-timer-btn" bindtap="onTimerStep" data-index="{{ index }}">
+            <text class="step-timer-icon">⏱</text>
+            <text wx:if="{{ timerStepIndex === index && timerRunning }}">暂停</text>
+            <text wx:elif="{{ recordedSteps[index] }}">{{ recordedSteps[index] }} ✓</text>
+            <text wx:else>计时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="steps-empty text-sub" wx:if="{{ !recipe.steps || recipe.steps.length === 0 }}">
+      步骤待补充
+    </view>
+
+    <!-- 烹饪定时器 -->
+    <view class="timer-block">
+      <view class="timer-title">⏱ {{ timerMode === 'step' ? '本步计时' : '烹饪定时器' }}</view>
+      <view class="timer-display">{{ timerText }}</view>
+      <view class="timer-controls">
+        <button class="timer-btn" bindtap="onStartTimer">{{ timerRunning ? '暂停' : '开始' }}</button>
+        <button class="timer-btn reset" bindtap="onResetTimer">重置</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 视频教程：有 videoUrl 才渲染播放器，没有视频则整块隐藏，不再留「待接入」占位 -->
+  <block wx:if="{{ recipe.videoUrl }}">
+    <view class="section-title">视频教程</view>
+    <view class="card video-card">
+      <video
+        class="recipe-video"
+        src="{{ recipe.videoUrl }}"
+        poster="{{ recipe.videoPoster || recipe.img }}"
+        object-fit="cover"
+        show-fullscreen-btn="{{ true }}"
+        show-play-btn="{{ true }}"
+        enable-progress-gesture="{{ true }}"
+        binderror="onVideoError"
+      ></video>
+    </view>
+  </block>
+
+  <!-- 评论区 -->
+  <view class="section-title">评论（{{ recipe.comments.length }}）</view>
+  <view class="card comments-card">
+    <view class="comment" wx:for="{{ recipe.comments }}" wx:key="index">
+      <view class="comment-user">
+        <text class="comment-avatar">{{ item.avatar }}</text>
+        <text class="comment-nick">{{ item.nickname }}</text>
+        <!-- 相对时间靠右；老数据没有 createdAt 时 timeText 为空，整块不渲染 -->
+        <text class="comment-time" wx:if="{{ item.timeText }}">{{ item.timeText }}</text>
+      </view>
+      <view class="comment-text">{{ item.content }}</view>
+    </view>
+    <view class="comments-empty text-sub" wx:if="{{ recipe.comments.length === 0 }}">
+      暂无评论，快来抢沙发～
+    </view>
+
+    <!-- 评论输入栏：有内容才能发，回车（confirm）也能发送 -->
+    <view class="comment-input-row">
+      <input
+        class="comment-input"
+        value="{{ commentInput }}"
+        placeholder="说点什么…"
+        placeholder-class="comment-input-ph"
+        maxlength="200"
+        confirm-type="send"
+        bindinput="onCommentInput"
+        bindconfirm="onSubmitComment"
+      />
+      <view
+        class="comment-send {{ commentInput ? '' : 'is-disabled' }}"
+        bindtap="onSubmitComment"
+      >{{ commentSending ? '发送中' : '发送' }}</view>
+    </view>
+  </view>
+
+  <!-- 吸底按钮：一键加入计划 -->
+  <view class="bottom-bar">
+    <button class="btn-primary add-btn" bindtap="onAddToPlan">➕ 加入今日计划</button>
+  </view>
+
+</view>

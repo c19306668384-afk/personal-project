@@ -1,0 +1,150 @@
+/* pages/index/index.wxss 首页·推荐 */
+.page {
+  padding-bottom: 40rpx;
+}
+
+/* 搜索框 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 40rpx;
+  margin: 24rpx;
+  padding: 16rpx 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+.search-icon {
+  margin-right: 12rpx;
+  font-size: 28rpx;
+}
+.search-placeholder {
+  color: #9BA89B;
+  font-size: 28rpx;
+}
+
+/* 问候 */
+.greet {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.greet-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+.greet-target {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  font-size: 26rpx;
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+/* 今日推荐 横向滚动 */
+.daily-scroll {
+  white-space: nowrap;
+  padding: 8rpx 16rpx;
+}
+.daily-card {
+  display: inline-block;
+  width: 240rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  margin: 0 12rpx;
+  padding: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  vertical-align: top;
+  white-space: normal;
+}
+.daily-img {
+  width: 208rpx;
+  height: 208rpx;
+  background: #F5F9F2;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.daily-img image {
+  width: 100%;
+  height: 100%;
+}
+.img-placeholder {
+  font-size: 72rpx;
+}
+.daily-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-top: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-cal {
+  margin-top: 8rpx;
+}
+
+/* 工具网格 */
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 16rpx;
+}
+.tool-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16rpx 0;
+}
+/* 工具图标：透明底主体图直接展示，去掉白框 */
+.tool-icon {
+  width: 104rpx;
+  height: 104rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+}
+.tool-icon image {
+  width: 104rpx;
+  height: 104rpx;
+}
+.tool-name {
+  font-size: 24rpx;
+  margin-top: 12rpx;
+  color: #2D3A2D;
+}
+
+/* 热门食谱 */
+.hot-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8rpx 24rpx;
+}
+.hot-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.hot-meta {
+  margin-top: 8rpx;
+  display: flex;
+  gap: 12rpx;
+}
+.hot-tool {
+  font-size: 22rpx;
+  color: #4CAF50;
+  background: #F5F9F2;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+}
+.hot-tag {
+  font-size: 22rpx;
+  color: #FFB74D;
+  background: #FFF8F0;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+}

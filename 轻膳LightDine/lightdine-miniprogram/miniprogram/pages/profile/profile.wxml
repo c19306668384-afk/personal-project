@@ -1,0 +1,188 @@
+<!-- pages/profile/profile.wxml 我的·个人中心 -->
+<view class="page">
+
+  <!-- 用户信息：点用户卡 → 打开昵称/头像编辑弹窗（onUserCardTap 内部按 loggedOut 区分行为） -->
+  <view class="card user-card" bindtap="onUserCardTap">
+    <view class="user-avatar">
+      <!-- 上传的图片头像（cloud fileID 或 http） -->
+      <image wx:if="{{ isAvatarImage }}" class="avatar-img" src="{{ avatar }}" mode="aspectFill" />
+      <!-- emoji 头像 -->
+      <text wx:elif="{{ avatar }}" class="avatar-emoji">{{ avatar }}</text>
+      <!-- 微信头像兜底 -->
+      <image wx:elif="{{ userInfo.avatarUrl }}" class="avatar-img" src="{{ userInfo.avatarUrl }}" mode="aspectFill" />
+      <text wx:else class="avatar-ph">👤</text>
+    </view>
+    <view class="user-info">
+      <!-- 修复：原逻辑「未登录」+「点击登录」让首次用户体感是要手动登录。
+           实际上 wx.cloud 已在 onLaunch 静默登录拿到 openid，「未登录」态仅在用户主动
+           退出登录后才出现；只要有 openid 就视为「轻膳用户」，是否设过自定义昵称由副标题区分 -->
+      <view class="user-nick">{{ nickname || userInfo.nickName || '轻膳用户' }}</view>
+      <view class="user-edit">
+        {{ (nickname || userInfo.nickName) ? '编辑昵称 / 头像' : '设置昵称 / 头像' }}
+      </view>
+    </view>
+    <text class="user-arrow">›</text>
+  </view>
+
+  <!-- 我的内容 -->
+  <view class="group card">
+    <view class="group-item" bindtap="goNotifications">
+      <text class="item-icon">🔔</text>
+      <text class="item-text">消息中心</text>
+      <text class="item-badge" wx:if="{{ notifCount > 0 }}">{{ notifCount > 99 ? '99+' : notifCount }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goFavorites">
+      <text class="item-icon">⭐</text>
+      <text class="item-text">我的收藏</text>
+      <text class="item-badge" wx:if="{{ favCount > 0 }}">{{ favCount > 99 ? '99+' : favCount }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goHistory">
+      <text class="item-icon">🕐</text>
+      <text class="item-text">历史记录</text>
+      <text class="item-badge" wx:if="{{ hisCount > 0 }}">{{ hisCount > 99 ? '99+' : hisCount }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goMyPosts">
+      <text class="item-icon">📝</text>
+      <text class="item-text">我的投稿</text>
+      <text class="item-badge" wx:if="{{ postCount > 0 }}">{{ postCount > 99 ? '99+' : postCount }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 个性化设置 -->
+  <view class="group card">
+    <view class="group-item" bindtap="goProfileSetup">
+      <text class="item-icon">📋</text>
+      <text class="item-text">身体档案</text>
+      <text class="item-state {{ hasProfile ? 'done' : 'todo' }}">{{ hasProfile ? '已设置' : '去设置' }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goPreferences">
+      <text class="item-icon">🌿</text>
+      <text class="item-text">饮食偏好与禁忌</text>
+      <text class="item-state {{ hasPref ? 'done' : 'todo' }}">{{ hasPref ? '已设置' : '去设置' }}</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goWeightRecord">
+      <text class="item-icon">⚖️</text>
+      <text class="item-text">体重记录</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <!-- 微信互动通知开关（订阅消息授权，模板 ID 未配置时提示暂未开放） -->
+    <view class="group-item">
+      <text class="item-icon">📢</text>
+      <view class="notify-main">
+        <view class="notify-title">微信互动通知</view>
+        <view class="notify-sub">有人评论 / 点赞你的帖子时，微信提醒你</view>
+      </view>
+      <switch class="notify-switch" checked="{{ notifyEnabled }}" color="#4CAF50" bindchange="onNotifySwitch" />
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="clearCache">
+      <text class="item-icon">📦</text>
+      <text class="item-text">清除本地缓存</text>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="group card">
+    <view class="group-item" bindtap="goSettings">
+      <text class="item-icon">⚙️</text>
+      <text class="item-text">重置档案 / 偏好</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="goAbout">
+      <text class="item-icon">ℹ️</text>
+      <text class="item-text">关于 / 免责声明</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="group-item" bindtap="onLogout">
+      <text class="item-icon">🚪</text>
+      <text class="item-text logout-text">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 开发者工具（仅开发阶段使用，上线前可移除） -->
+  <view class="group card">
+    <view class="group-item" bindtap="goDevSeed">
+      <text class="item-icon">🛠️</text>
+      <text class="item-text">开发工具 · 数据初始化</text>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 昵称/头像浮层：首次进入自动弹出（editGuide=true），使用微信官方「头像昵称填写能力」 -->
+<view class="mask {{ showEdit ? 'show' : '' }}" bindtap="closeEdit"></view>
+<view class="edit-sheet {{ showEdit ? 'show' : '' }}" catchtap="noop">
+  <view class="sheet-head">
+    <text class="sheet-cancel" bindtap="closeEdit">{{ editGuide ? '跳过' : '取消' }}</text>
+    <text class="sheet-title">{{ editGuide ? '完善你的资料' : '编辑资料' }}</text>
+    <text class="sheet-save {{ saving ? 'disabled' : '' }}" bindtap="saveEdit">保存</text>
+  </view>
+
+  <!-- 首次引导说明：告诉用户「点一下就能用微信头像/昵称」，不用打字 -->
+  <view wx:if="{{ editGuide }}" class="guide-banner">
+    头像点一下 → 选「使用微信头像」；昵称点一下 → 键盘上方出现「使用微信昵称」，点一下即可填入。全程不用打字。
+  </view>
+
+  <view class="edit-row">
+    <view class="edit-label">头像</view>
+    <view class="avatar-edit">
+      <!-- 微信头像按钮：open-type="chooseAvatar" 弹出微信官方头像面板，第一项就是「使用微信头像」。
+           注：wx.getUserProfile 已于 2022-10 被微信收回（只返回灰头像+「微信用户」），
+           这是目前唯一合规、且能直接取到微信头像的方式。 -->
+      <button class="avatar-wx-btn" open-type="chooseAvatar" bindchooseavatar="onChooseWechatAvatar">
+        <view class="avatar-preview">
+          <!-- 已上传/已选微信头像（云 fileID） -->
+          <image wx:if="{{ isEditAvatarImage }}" class="avatar-preview-img" src="{{ editAvatar }}" mode="aspectFill" />
+          <!-- emoji 头像 -->
+          <text wx:else class="avatar-preview-emoji">{{ editAvatar || '👤' }}</text>
+          <view class="avatar-edit-mask">用微信头像</view>
+        </view>
+      </button>
+
+      <view class="avatar-actions">
+        <view class="avatar-action" bindtap="chooseAvatarImage">🖼 相册 / 拍照</view>
+      </view>
+      <view class="avatar-tip">也可以挑个 emoji 当头像：</view>
+      <view class="avatar-grid">
+        <view
+          class="avatar-option {{ editAvatar === item ? 'active' : '' }}"
+          wx:for="{{ avatarOptions }}"
+          wx:key="*this"
+          data-v="{{ item }}"
+          bindtap="pickAvatar"
+        >{{ item }}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="edit-row">
+    <view class="edit-label">昵称</view>
+    <!-- type="nickname"：聚焦后键盘上方浮出「使用微信昵称」，点一下自动填入（微信官方能力） -->
+    <input
+      class="nick-input"
+      type="nickname"
+      placeholder="点击输入昵称（可一键使用微信昵称）"
+      maxlength="12"
+      value="{{ editNickname }}"
+      bindinput="onNicknameInput"
+    />
+  </view>
+
+  <view class="edit-tip">昵称和头像将用于社区发帖和评论</view>
+</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <view class="title">数据初始化工具</view>
+    <view class="desc">用云函数程序化写入数据，绕开控制台导入的网络不稳定（ECONNRESET）。请先确保 categories / ingredients / recipes 三个集合已创建。</view>
+
+    <button class="btn" bindtap="seedAll" loading="{{loading}}">写入全部数据（categories + ingredients + recipes）</button>
+    <button class="btn" bindtap="seedRecipes" loading="{{loading}}">只写入 recipes（120 道菜）</button>
+    <button class="btn" bindtap="seedIngredients" loading="{{loading}}">只写入 ingredients（80 种食材）</button>
+    <button class="btn" bindtap="seedCategories" loading="{{loading}}">只写入 categories（12 类）</button>
+
+    <view class="tip">如之前已导入过部分数据，直接再写入会因 _id 重复而报错，必须先「重置」对应集合再写入。重置 = 清空该集合后重新灌入，仅对纯种子集合（categories / ingredients / recipes）安全。</view>
+    <view class="warn">⚠️ 「重置 recipes」会清空该集合的<b>全部内容</b>，包括内嵌在每道菜里的<b>用户评论</b>（评论存在 recipes 文档的 comments 字段里，没有独立集合）。要留底，请先到云开发控制台导出 recipes 集合。</view>
+    <button class="btn danger" bindtap="resetAndSeedRecipes" loading="{{loading}}">重置 recipes 后再写入（120 道菜，推荐）</button>
+    <button class="btn danger" bindtap="resetAndSeedIngredients" loading="{{loading}}">重置 ingredients 后再写入</button>
+    <button class="btn danger" bindtap="resetAndSeedCategories" loading="{{loading}}">重置 categories 后再写入</button>
+    <button class="btn danger" bindtap="resetAndSeedAll" loading="{{loading}}">重置全部后再写入（含社区帖，慎用）</button>
+
+    <view wx:if="{{result}}" class="result">{{result}}</view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+</view>

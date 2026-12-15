@@ -1,0 +1,98 @@
+/* pages/post-detail/post-detail.wxss 单帖详情页样式 */
+/* 复用 community 帖子卡/弹窗样式 */
+@import "../community/community.wxss";
+
+.page {
+  padding: 24rpx 0 calc(120rpx + env(safe-area-inset-bottom));
+}
+
+/* 详情帖加大内边距和字号，强调阅读 */
+.detail-card {
+  padding: 32rpx;
+  margin: 0 24rpx;
+}
+.detail-card .post-content.detail-content {
+  font-size: 32rpx;
+  margin: 24rpx 0;
+  line-height: 1.7;
+}
+
+/* 作者信息行：昵称块占满剩余宽度（min-width:0 防长昵称挤压），🗑️ 靠右 */
+.detail-card .post-user-main {
+  flex: 1;
+  min-width: 0;
+}
+.detail-card .post-delete {
+  flex: 0 0 auto;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F5F9F2;
+  font-size: 30rpx;
+  line-height: 1;
+}
+.detail-card .post-delete:active {
+  background: #FFEBEE;
+}
+
+/* 评论区（在卡片下方常驻显示，不是弹窗） */
+.comments-section {
+  margin: 24rpx;
+  padding: 24rpx;
+}
+.comments-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2D3A2D;
+  margin-bottom: 8rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #E8F5E9;
+}
+.comments-section .comment-item {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F5F9F2;
+}
+.comments-section .comment-item:last-child {
+  border-bottom: none;
+}
+.comments-section .empty {
+  padding: 40rpx 0;
+}
+
+/* 底部固定评论输入栏 */
+.comment-input-bar-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 2rpx solid #E8F5E9;
+  z-index: 50;
+}
+.comment-input-bar-fixed .comment-input {
+  flex: 1;
+  background: #F5F9F2;
+  border-radius: 32rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  min-width: 0;
+}
+.comment-input-bar-fixed .comment-send {
+  background: #4CAF50;
+  color: #fff;
+  padding: 16rpx 36rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.comment-input-bar-fixed .comment-send.disabled {
+  opacity: 0.5;
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>计划页 · 营养行口径修正预览</title>
+<style>
+  body { margin:0; padding:32px 16px; background:#EEF3EE; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#2D3A2D; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .sub { font-size:13px; color:#7A8A7A; margin:0 0 24px; line-height:1.7; }
+  .grid { display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; }
+  .col { flex:1; min-width:320px; }
+  .cap { font-size:14px; font-weight:700; margin:0 0 4px; }
+  .capTag { display:inline-block; font-size:11px; font-weight:400; padding:2px 8px; border-radius:20px; margin-left:6px; vertical-align:2px; }
+  .why { font-size:12px; color:#7A8A7A; margin:0 0 10px; line-height:1.7; }
+  /* === 手机里的卡片（375px 宽，1rpx = 0.5px） === */
+  .phone { width:375px; background:#F5F9F2; border-radius:16px; overflow:hidden; box-shadow:0 4px 18px rgba(45,58,45,.10); }
+  .old .card { margin:16px 24px; padding:24px; background:#fff; border-radius:16px; }
+  .new .card { margin:16px 24px; padding:24px; background:#fff; border-radius:16px; }
+  .lbl { font-size:24rpx; font-size:12px; color:#2D3A2D; font-weight:700; }
+  .big { display:flex; align-items:baseline; gap:8px; margin-top:10px; }
+  .bigNum { font-size:64rpx; font-size:32px; font-weight:800; color:#4CAF50; line-height:1; }
+  .bigSub { font-size:24rpx; font-size:12px; color:#A8B5A8; }
+  .bar { height:12rpx; height:6px; background:#EEF3EE; border-radius:6px; margin-top:16rpx; margin-top:8px; overflow:hidden; }
+  .fill { height:100%; background:#4CAF50; border-radius:6px; }
+  .pfoot { font-size:24rpx; font-size:12px; color:#A8B5A8; margin-top:10rpx; margin-top:5px; }
+  /* macro 行 */
+  .macro-title { display:flex; align-items:baseline; justify-content:space-between; gap:6px;
+    margin-top:8px; padding-top:8px; border-top:.5px solid #F0F4F0; font-size:12px; color:#2D3A2D; }
+  .macro-hint { flex-shrink:0; font-size:10px; color:#A8B5A8; }
+  .macro-row { display:flex; margin-top:5px; }
+  .macro-item { flex:1; min-width:0; }
+  .macro-val { display:block; font-size:15px; font-weight:700; color:#2D3A2D; }
+  .macro-val.over { color:#FF8F00; }
+  .macro-val.plan-over { color:#FFB74D; }
+  .macro-lab { display:block; font-size:10px; color:#A8B5A8; margin-top:1px; }
+  .macro-foot { margin-top:6px; font-size:11px; color:#FF8F00; }
+  .note { font-size:12px; line-height:1.8; color:#5A6A5A; background:#fff; border-left:3px solid #4CAF50;
+    padding:12px 14px; border-radius:0 8px 8px 0; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>计划页「今日搭配」营养行 — 口径修正预览</h1>
+  <p class="sub">
+    原问题：顶部「剩余 1476」= 目标 − <b>已吃</b>（没打卡就等于满额），下面「1570 / 1476」标橙 = <b>计划总热量</b>，同一屏出现「还剩 1476」+「已超到 1570」，像自相矛盾。<br>
+    修正三件事：① 加小标题讲清这是「计划」；② 标签从「/ 1476」改成「目标 1476」；③ 橙色分级 —— <b>真吃超了</b>才用醒目橙 #FF8F00，<b>只是计划超目标</b>用弱提示 #FFB74D。
+  </p>
+
+  <div class="grid">
+
+    <!-- ============ 旧版 ============ -->
+    <div class="col">
+      <p class="cap">修正前<span class="capTag" style="background:#FFE0B2;color:#E65100">3 处口径混用</span></p>
+      <p class="why">热量、蛋白、碳水、脂肪四格直接「实际 / 目标」，计划超目标就一律标橙，不区分是否真吃过。</p>
+      <div class="phone old">
+        <div class="card">
+          <div class="lbl">今日热量</div>
+          <div class="big"><span class="bigNum">1570</span><span class="bigSub">/ 1476 千卡</span></div>
+          <div class="bar"><div class="fill" style="width:0%"></div></div>
+          <div class="pfoot">剩余 1476 千卡</div>
+          <div style="border-top:.5px solid #F0F4F0; margin-top:8px; padding-top:8px;">
+            <div class="macro-row">
+              <div class="macro-item"><span class="macro-val over">1570</span><span class="macro-lab">/ 1476 千卡</span></div>
+              <div class="macro-item"><span class="macro-val">99</span><span class="macro-lab">/ 91g 蛋白</span></div>
+              <div class="macro-item"><span class="macro-val">189</span><span class="macro-lab">/ 186g 碳水</span></div>
+              <div class="macro-item"><span class="macro-val">45</span><span class="macro-lab">/ 41g 脂肪</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">用户看到的是：<b>「还剩 1476 可以吃」</b> 和 <b>「已经 1570 超标」</b> 同时出现 → 第一反应是「这 App 算错了」。</div>
+    </div>
+
+    <!-- ============ 新版 ============ -->
+    <div class="col">
+      <p class="cap">修正后 · 场景一：计划超目标，但还没打卡<span class="capTag" style="background:#C8E6C9;color:#2E7D32">对应你的截图</span></p>
+      <p class="why">计划 1570 &gt; 目标 1476，但用户一口没吃 —— 只给弱提示橙，且底部不出现「超标」提示行。</p>
+      <div class="phone new">
+        <div class="card">
+          <div class="lbl">今日热量</div>
+          <div class="big"><span class="bigNum">1570</span><span class="bigSub">目标 1476 千卡</span></div>
+          <div class="bar"><div class="fill" style="width:0%"></div></div>
+          <div class="pfoot">剩余 1476 千卡</div>
+          <div class="macro-title"><span>今日搭配 · 计划 vs 目标</span><span class="macro-hint">勾选「已吃」才计入上方进度</span></div>
+          <div class="macro-row">
+            <div class="macro-item"><span class="macro-val plan-over">1570</span><span class="macro-lab">目标 1476 千卡</span></div>
+            <div class="macro-item"><span class="macro-val">99</span><span class="macro-lab">目标 91g 蛋白</span></div>
+            <div class="macro-item"><span class="macro-val">189</span><span class="macro-lab">目标 186g 碳水</span></div>
+            <div class="macro-item"><span class="macro-val">45</span><span class="macro-lab">目标 41g 脂肪</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note">小标题一句话说清「这行是计划」，右端提示告诉用户点哪里才会计入 —— 两句话消掉误会，橙色也退成弱提示。</div>
+    </div>
+
+    <!-- ============ 新版 · 真吃超了 ============ -->
+    <div class="col">
+      <p class="cap">修正后 · 场景二：真的吃超了<span class="capTag" style="background:#FFCDD2;color:#C62828">橙色就该亮</span></p>
+      <p class="why">已吃 1690 &gt; 目标 1476，醒目橙 + 底部差额说明行，此时才提示「超标」是合理的。</p>
+      <div class="phone new">
+        <div class="card">
+          <div class="lbl">今日热量</div>
+          <div class="big"><span class="bigNum" style="color:#FF8F00">1690</span><span class="bigSub">目标 1476 千卡</span></div>
+          <div class="bar"><div class="fill" style="width:100%;background:#FF8F00"></div></div>
+          <div class="pfoot">剩余 0 千卡</div>
+          <div class="macro-title"><span>今日搭配 · 计划 vs 目标</span><span class="macro-hint">勾选「已吃」才计入上方进度</span></div>
+          <div class="macro-row">
+            <div class="macro-item"><span class="macro-val over">1570</span><span class="macro-lab">目标 1476 千卡</span></div>
+            <div class="macro-item"><span class="macro-val">99</span><span class="macro-lab">目标 91g 蛋白</span></div>
+            <div class="macro-item"><span class="macro-val">189</span><span class="macro-lab">目标 186g 碳水</span></div>
+            <div class="macro-item"><span class="macro-val">45</span><span class="macro-lab">目标 41g 脂肪</span></div>
+          </div>
+          <div class="macro-foot">已吃 1690 千卡，超出目标 214 千卡</div>
+        </div>
+      </div>
+      <div class="note">注意：计划 1570 与已吃 1690 不相等（多勾了两道菜），底部这行把差额讲明白，避免用户以为两处数字该相等。</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
