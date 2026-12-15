@@ -1,0 +1,4 @@
+# 大文件通过 Git LFS 存储
+差旅便捷美容仪/阶段汇报/第三周周二汇报.pptx filter=lfs diff=lfs merge=lfs -text
+差旅便捷美容仪/ai+美容仪.pptx filter=lfs diff=lfs merge=lfs -text
+差旅便捷美容仪/简肤派-极光瞬导仪.pptx filter=lfs diff=lfs merge=lfs -text
