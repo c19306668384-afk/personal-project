@@ -1,9 +1,22 @@
 # personal-project
 
-个人产品项目资料归档仓库。每个文件夹对应一个独立项目，完整保留从用户研究、竞品分析、产品定义到方案设计与答辩汇报的全过程资产。
+> 个人产品项目资料归档仓库。每个文件夹对应一个独立项目，完整保留从用户研究、竞品分析、产品定义到方案设计与答辩汇报的全过程资产。
 
 **作者**：陈丽婷｜学生 · 产品经理方向
 **在线作品集**：https://chenliting-portfolio.app.workbuddy.host/?sharecode=L57DNC6WJH
+**配套仓库**：[course-project](https://github.com/c19306668384-afk/course-project)
+
+**能力标签**：`用户研究` `竞品分析` `需求定义` `产品定位` `PRD` `微信小程序` `Vue 3` `Spring Boot` `Git LFS`
+
+## 目录
+
+- [项目总览](#项目总览)
+- [仓库结构](#仓库结构)
+- [项目详情](#项目详情)
+- [使用说明](#使用说明)
+- [相关链接](#相关链接)
+
+---
 
 ## 项目总览
 
@@ -14,6 +27,21 @@
 | 03 | `差旅便捷美容仪/` | 旅肤密友 · 差旅便携美容仪 | 面向差旅职场女性的便携集成式美容仪 |
 | 04 | `化妆工具清洁器/` | 化妆工具清洁器 | 帮中高端化妆师省下清洗等待时间 |
 | 05 | `简肤派/` | 简肤派 | 智能护肤项目共享文档（腾讯文档导出，9 大板块） |
+
+## 仓库结构
+
+```text
+personal-project/
+├── README.md
+├── .gitattributes                 # Git LFS 规则
+├── ShowerTunes/                   # 01 沐音 ShowerTunes
+├── 轻膳LightDine/                 # 02 轻膳 LightDine
+├── 差旅便捷美容仪/                # 03 旅肤密友
+├── 化妆工具清洁器/                # 04 化妆工具清洁器
+└── 简肤派/                        # 05 智能护肤共享文档
+```
+
+---
 
 ## 项目详情
 
@@ -96,8 +124,15 @@
 
 **目录导览**：`简肤派.xlsx`（主表 20.7MB）、`附件/`（7 份 PDF 行业报告与论文）、`图片/`（39 张项目配图）、`README.md`。
 
+---
+
 ## 使用说明
 
 - 大部分文件可直接在 GitHub 网页端在线预览。
 - 差旅便捷美容仪的 3 个超大 PPTX（>100MB）通过 Git LFS 存储，clone 后需安装 Git LFS 并执行 `git lfs pull` 获取完整文件。
 - 本仓库与课程资料仓库 [course-project](https://github.com/c19306668384-afk/course-project) 配套使用。
+
+## 相关链接
+
+- 在线作品集：https://chenliting-portfolio.app.workbuddy.host/?sharecode=L57DNC6WJH
+- 课程资料仓库：[course-project](https://github.com/c19306668384-afk/course-project)
