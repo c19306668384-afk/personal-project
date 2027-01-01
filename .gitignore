@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+# Node / 小程序
+node_modules/
+miniprogram_npm/
+# IDE
+.idea/
+.vscode/
+*.iml
+# 编译产物
+*.o
+*.a
+*.log
+# Office / 系统临时文件
+~$*
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
+# 微信开发者工具私有配置
+project.private.config.json
